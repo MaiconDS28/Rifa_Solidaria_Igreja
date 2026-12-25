@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sorteio Oficial — Rifa Solidária</title>
+<meta name="description" content="Tela de sorteio ao vivo com os números pagos da Rifa Solidária — Natal em Comunidade">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+body {
+  padding-bottom: 64px;
+  background: radial-gradient(circle at 50% 0%, #fff 0%, #E8F7FC 48%, #D6EFFA 100%);
+}
+
+#confete {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 90;
+}
+
+/* Topo */
+.topbar {
+  background: linear-gradient(135deg, var(--azul-escuro), var(--azul) 60%, #1B6FA3);
+  color: #fff;
+  padding: 14px 16px;
+  border-bottom: 3px solid var(--ouro-claro);
+  box-shadow: 0 8px 24px rgba(10, 45, 70, 0.22);
+}
+.topbar-in {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand img {
+  width: 46px;
+  height: 62px;
+  border-radius: 26px 26px 8px 8px;
+  object-fit: cover;
+  border: 2px solid var(--ouro-claro);
+  background: #fff;
+  flex-shrink: 0;
+}
+.brand h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  line-height: 1.05;
+  color: #fff;
+}
+.brand small {
+  display: block;
+  color: var(--ouro-claro);
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+.top-acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn-topo {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-topo:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.faixa-ensaio {
+  background: #FDF3D0;
+  color: #7D5B08;
+  border-bottom: 2px solid var(--ouro);
+  text-align: center;
+  padding: 8px 14px;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+.faixa-ensaio[hidden] { display: none; }
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 16px 0;
+  display: grid;
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  border: 2px solid var(--borda);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--sombra-leve);
+}
+.card.ouro {
+  border-color: var(--ouro-claro);
+  box-shadow: var(--sombra);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.card-head h2 {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  color: var(--azul);
+  line-height: 1.1;
+}
+
+/* Abas de fonte de dados */
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.tabs button {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  border: 2px solid var(--ceu-claro);
+  background: var(--ceu-fundo);
+  color: var(--azul);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+.tabs button.on {
+  background: var(--azul);
+  color: #fff;
+  border-color: var(--azul);
+}
+
+.fonte-panel[hidden] { display: none; }
+
+.form-inline {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.form-inline > div {
+  flex: 1 1 220px;
+}
+.form-inline label { margin-top: 0; }
+
+.dropzone {
+  border: 2px dashed var(--ouro);
+  background: var(--ceu-fundo);
+  border-radius: 16px;
+  padding: 22px 16px;
+  text-align: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.dropzone.over {
+  background: #FDF3D0;
+  border-color: var(--azul);
+}
+.dropzone p {
+  font-weight: 700;
+  color: var(--azul);
+  margin-bottom: 10px;
+}
+
+/* Métricas */
+.metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+.metrica {
+  background: #fff;
+  border: 2px solid var(--borda);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: var(--sombra-leve);
+}
+.metrica.destaque {
+  border-color: var(--verde);
+  background: linear-gradient(135deg, #fff, var(--verde-claro));
+}
+.metrica small {
+  display: block;
+  color: var(--cinza);
+  font-weight: 800;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.metrica strong {
+  display: block;
+  font-size: 1.8rem;
+  color: var(--azul);
+  line-height: 1.15;
+  margin-top: 4px;
+}
+.metrica.destaque strong { color: var(--verde-escuro); }
+.metrica span {
+  font-size: 0.84rem;
+  color: var(--cinza);
+  font-weight: 600;
+}
+
+/* Palco do sorteio */
+.palco {
+  position: relative;
+  text-align: center;
+  padding: 28px 20px 26px;
+  border-radius: 26px;
+  border: 3px solid var(--ouro);
+  background: radial-gradient(circle at 50% 0%, #FFFFFF 0%, #F2FBFE 52%, #DEF2FA 100%);
+  box-shadow: 0 18px 46px rgba(15, 76, 117, 0.18);
+  overflow: hidden;
+}
+.palco::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  opacity: 0.22;
+  background: repeating-conic-gradient(from 0deg at 50% 42%, var(--ouro-claro) 0 4deg, transparent 4deg 18deg);
+  pointer-events: none;
+}
+.palco > * { position: relative; }
+
+.premio-atual-wrap {
+  max-width: 520px;
+  margin: 0 auto 18px;
+}
+.premio-atual-wrap label {
+  margin: 0 0 5px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cinza);
+}
+.premio-atual-wrap input {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--azul);
+  border-color: var(--ouro-claro);
+}
+
+/* Globo / Medalhão */
+.globo {
+  width: clamp(184px, 34vw, 248px);
+  height: clamp(184px, 34vw, 248px);
+  margin: 10px auto 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FFF8DF 38%, #F3D16A 82%, #C9971C 100%);
+  border: 6px solid var(--azul);
+  box-shadow:
+    0 0 0 6px rgba(240, 204, 98, 0.65),
+    0 20px 44px rgba(15, 76, 117, 0.3),
+    inset 0 6px 14px rgba(255, 255, 255, 0.85);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.globo.girando {
+  animation: pulsar 0.45s ease-in-out infinite alternate;
+}
+.globo.venceu {
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 8px rgba(30, 158, 84, 0.35),
+    0 0 45px rgba(201, 151, 28, 0.65),
+    0 22px 48px rgba(15, 76, 117, 0.35);
+}
+@keyframes pulsar {
+  from { transform: scale(0.98); }
+  to { transform: scale(1.04); }
+}
+
+.globo-num {
+  font-family: var(--sans);
+  font-weight: 900;
+  font-size: clamp(3.6rem, 11vw, 5.4rem);
+  color: var(--azul-escuro);
+  line-height: 1;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.85);
+  font-variant-numeric: tabular-nums;
+}
+.globo-sub {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--azul);
+  min-height: 1.6em;
+  margin-bottom: 12px;
+}
+
+/* Resultado revelado */
+.vencedor-card {
+  max-width: 640px;
+  margin: 14px auto 18px;
+  background: #fff;
+  border: 2px solid var(--verde);
+  border-radius: 20px;
+  padding: 18px 20px;
+  box-shadow: 0 12px 30px rgba(19, 107, 57, 0.14);
+  text-align: center;
+  animation: sobe 0.3s ease;
+}
+.vencedor-card[hidden] { display: none; }
+.vencedor-card .v-selo {
+  display: inline-block;
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+  border-radius: 99px;
+  padding: 4px 14px;
+  font-weight: 800;
+  font-size: 0.84rem;
+  margin-bottom: 6px;
+}
+.vencedor-card .v-nome {
+  font-family: var(--serif);
+  font-size: clamp(1.85rem, 5vw, 2.55rem);
+  color: var(--azul);
+  line-height: 1.1;
+  margin: 4px 0;
+}
+.vencedor-card .v-tel {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--texto);
+  margin-bottom: 6px;
+}
+.vencedor-card .v-meta {
+  font-size: 0.84rem;
+  color: var(--cinza);
+  margin-bottom: 14px;
+}
+.v-acoes {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.sortear-cta {
+  font-size: 1.15rem;
+  padding: 15px 34px;
+  min-height: 56px;
+}
+
+/* Opções do sorteio */
+.opcoes-sorteio {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--ceu-claro);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 18px;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--azul);
+}
+.opcoes-sorteio label.chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  cursor: pointer;
+}
+.opcoes-sorteio input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--azul);
+}
+.opcoes-sorteio select {
+  width: auto;
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 0.88rem;
+}
+
+/* Modo Telão / Projeção */
+body.modo-telao #secFonte,
+body.modo-telao #secHistorico,
+body.modo-telao .opcoes-sorteio,
+body.modo-telao .telao-hide {
+  display: none !important;
+}
+body.modo-telao main {
+  max-width: 1180px;
+  padding-top: 14px;
+}
+body.modo-telao .palco {
+  padding: 36px 24px 34px;
+}
+body.modo-telao .globo {
+  width: clamp(230px, 32vw, 310px);
+  height: clamp(230px, 32vw, 310px);
+}
+body.modo-telao .globo-num {
+  font-size: clamp(4.6rem, 12vw, 7rem);
+}
+
+/* Modal auditoria */
+.audit-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 12px;
+  flex-wrap: wrap;
+}
+.audit-tabs button {
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 0;
+  background: var(--ceu-claro);
+  color: var(--azul);
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+.audit-tabs button.on {
+  background: var(--azul);
+  color: #fff;
+}
+
+/* Impressão (Ata Oficial) */
+.print-only { display: none; }
+@media print {
+  body { background: #fff !important; padding: 0; color: #000; }
+  .topbar, #secFonte, .palco, .metricas, .no-print, #confete, .toast, .faixa-ensaio { display: none !important; }
+  .print-only { display: block !important; text-align: center; margin-bottom: 18px; border-bottom: 2px solid #000; padding-bottom: 12px; }
+  #secHistorico { display: block !important; border: 0; box-shadow: none; padding: 0; }
+  .tab { border: 1px solid #999; border-radius: 0; }
+  th, td { border-bottom: 1px solid #ccc; color: #000 !important; }
+}
+</style>
+</head>
+<body>
+<canvas id="confete" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <img src="assets/nossa-senhora.jpg" alt="Nossa Senhora de Fátima" width="46" height="62">
+      <div>
+        <h1>Sorteio Oficial</h1>
+        <small id="subTitulo">Rifa Solidária · Natal em Comunidade</small>
+      </div>
+    </div>
+    <div class="top-acoes">
+      <span id="badgeFonte" class="tag ouro">Aguardando dados</span>
+      <button class="btn-topo" id="btnSom" type="button" aria-pressed="true" title="Ativar/desativar som">🔊 Som</button>
+      <button class="btn-topo" id="btnTelao" type="button" aria-pressed="false" title="Modo apresentação para projetor ou TV">⛶ Modo Telão</button>
+      <a class="btn-topo telao-hide" href="index.html">← Voltar à Rifa</a>
+    </div>
+  </div>
+</header>
+
+<div class="faixa-ensaio" id="faixaEnsaio" hidden>
+  ⚠️ MODO ENSAIO / DEMONSTRAÇÃO ATIVO — Estes números são apenas para teste e não valem como sorteio oficial.
+</div>
+
+<main>
+  <!-- Fonte de dados -->
+  <section class="card" id="secFonte" aria-labelledby="titFonte">
+    <div class="card-head">
+      <h2 id="titFonte">1. Carregar números pagos</h2>
+      <button class="btn sec sm" id="btnToggleFonte" type="button" hidden>Recolher</button>
+    </div>
+
+    <div id="corpoFonte">
+      <div class="tabs" id="tabsFonte" role="tablist">
+        <button type="button" role="tab" data-tab="planilha" class="on" aria-selected="true">☁ Planilha ao vivo</button>
+        <button type="button" role="tab" data-tab="csv" aria-selected="false">📄 Importar CSV (Offline)</button>
+        <button type="button" role="tab" data-tab="demo" aria-selected="false">🧪 Ensaio / Demonstração</button>
+      </div>
+
+      <!-- Aba Planilha -->
+      <div class="fonte-panel" id="tabPlanilha">
+        <p class="aviso" style="margin-top:0;margin-bottom:12px">
+          Conecta diretamente na planilha atual que está rodando online e filtra automaticamente <strong>apenas os números com pagamento confirmado</strong>.
+        </p>
+        <form class="form-inline" id="formPlanilha" novalidate>
+          <div>
+            <label for="inpSenha">Senha do ADM</label>
+            <input id="inpSenha" type="password" autocomplete="current-password" placeholder="Digite a senha da organização">
+          </div>
+          <button class="btn" id="btnConectar" type="submit">Carregar números pagos</button>
+          <button class="btn sec" id="btnRecarregar" type="button" hidden>↻ Sincronizar agora</button>
+        </form>
+        <p class="erro" id="erroPlanilha" role="alert"></p>
+      </div>
+
+      <!-- Aba CSV -->
+      <div class="fonte-panel" id="tabCsv" hidden>
+        <div class="dropzone" id="dropzone">
+          <p>Arraste aqui o arquivo <code>rifa-participantes.csv</code> baixado do painel ADM</p>
+          <input type="file" id="inpCsv" accept=".csv,text/csv" hidden>
+          <button class="btn sec" id="btnEscolherCsv" type="button">Selecionar arquivo CSV</button>
+          <p class="aviso">Ideal como plano B caso falte internet no local do sorteio. Apenas linhas marcadas como <strong>Pago</strong> entram na urna.</p>
+        </div>
+        <p class="erro" id="erroCsv" role="alert"></p>
+      </div>
+
+      <!-- Aba Ensaio -->
+      <div class="fonte-panel" id="tabDemo" hidden>
+        <p class="aviso" style="margin-top:0;margin-bottom:12px">
+          Use esta opção para testar o projetor, o som e a animação antes da hora do sorteio oficial.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="btnGerarEnsaio" type="button">Gerar 30 participantes de teste (24 pagos)</button>
+          <button class="btn sec" id="btnUsarLocal" type="button">Carregar dados do modo demo local</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resumo da urna -->
+  <section class="metricas tabular" id="secMetricas" aria-label="Resumo dos números na urna">
+    <div class="metrica destaque">
+      <small>Pagos na urna</small>
+      <strong id="mElegiveis">0</strong>
+      <span id="mPagosTotal">de 0 pagos no total</span>
+    </div>
+    <div class="metrica">
+      <small>Pendentes (fora)</small>
+      <strong id="mPendentes">0</strong>
+      <span>excluídos automaticamente</span>
+    </div>
+    <div class="metrica">
+      <small>Arrecadação paga</small>
+      <strong id="mArrecadado">R$ 0,00</strong>
+      <span id="mReservados">0 reservados ao todo</span>
+    </div>
+    <div class="metrica">
+      <small>Sorteados</small>
+      <strong id="mSorteados">0</strong>
+      <button class="btn sec sm telao-hide" id="btnAuditoria" type="button" style="margin-top:6px;width:100%" disabled>Conferir lista</button>
+    </div>
+  </section>
+
+  <!-- Palco do Sorteio -->
+  <section class="palco" aria-labelledby="titPalco">
+    <h2 id="titPalco" class="print-only">Sorteio</h2>
+    <div class="premio-atual-wrap">
+      <label for="inpPremio">Prêmio em sorteio</label>
+      <input id="inpPremio" type="text" maxlength="100" value="1º Prêmio — Colcha Requinte Malha com Babado">
+    </div>
+
+    <div class="globo" id="globo" aria-live="off">
+      <span class="globo-num" id="globoNum">---</span>
+    </div>
+    <p class="globo-sub" id="globoSub" aria-live="polite">Carregue os números pagos acima para iniciar o sorteio.</p>
+
+    <div class="vencedor-card" id="vencedorCard" hidden aria-live="polite">
+      <span class="v-selo" id="vSelo">🏆 NÚMERO SORTEADO</span>
+      <div class="v-nome" id="vNome"></div>
+      <div class="v-tel" id="vTel"></div>
+      <div class="v-meta" id="vMeta"></div>
+      <div class="v-acoes telao-hide">
+        <button class="btn sec sm" id="btnToggleTel" type="button">👁 Mostrar telefone completo</button>
+        <a class="btn zap sm" id="btnZapGanhador" target="_blank" rel="noopener">💬 Parabenizar no WhatsApp</a>
+        <button class="btn sec sm" id="btnCopiarRes" type="button">📋 Copiar resultado</button>
+        <button class="btn azul sm" id="btnSalvarPlanilha" type="button" hidden>☁ Salvar na planilha</button>
+      </div>
+    </div>
+
+    <div>
+      <button class="btn sortear-cta" id="btnSortear" type="button" disabled>🎉 Sortear número pago</button>
+    </div>
+
+    <div class="opcoes-sorteio">
+      <label class="chk">
+        <span>Suspense:</span>
+        <select id="selDuracao" aria-label="Duração da animação do sorteio">
+          <option value="3000">Rápido (3s)</option>
+          <option value="5000" selected>Normal (5s)</option>
+          <option value="8000">Emocionante (8s)</option>
+        </select>
+      </label>
+      <label class="chk">
+        <input type="checkbox" id="chkSemRepetirNum" checked>
+        Não repetir número
+      </label>
+      <label class="chk">
+        <input type="checkbox" id="chkSemRepetirPessoa">
+        Não repetir ganhador
+      </label>
+      <label class="chk">
+        <input type="checkbox" id="chkMascararTel" checked>
+        Ocultar telefone no telão
+      </label>
+    </div>
+  </section>
+
+  <!-- Histórico e Ata -->
+  <section class="card" id="secHistorico" aria-labelledby="titHist">
+    <div class="print-only">
+      <h1 id="printTitulo">Ata do Sorteio — Rifa Solidária</h1>
+      <p id="printSub">Paróquia Nossa Senhora de Fátima · Natal em Comunidade</p>
+      <p id="printData"></p>
+    </div>
+
+    <div class="card-head no-print">
+      <h2 id="titHist">Histórico e Comprovante dos Sorteios</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn sec sm" id="btnCopiarAta" type="button" disabled>📋 Copiar ata</button>
+        <button class="btn sec sm" id="btnBaixarAta" type="button" disabled>⬇ Baixar CSV</button>
+        <button class="btn azul sm" id="btnImprimir" type="button" disabled>🖨 Imprimir / PDF</button>
+        <button class="btn perigo sm" id="btnLimparHist" type="button" disabled>🗑 Limpar</button>
+      </div>
+    </div>
+
+    <div class="tab">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Prêmio</th>
+            <th>Nº</th>
+            <th>Ganhador(a)</th>
+            <th>Telefone</th>
+            <th>Horário / Auditoria</th>
+          </tr>
+        </thead>
+        <tbody id="histBody">
+          <tr><td colspan="6" style="text-align:center;color:var(--cinza);padding:20px">Nenhum sorteio realizado ainda.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- Modal de Auditoria dos Participantes -->
+<dialog class="modal-dlg largo" id="dlgAuditoria" aria-labelledby="titAudit">
+  <div class="dlg-body">
+    <div class="dlg-head">
+      <h3 id="titAudit">Conferência da Urna</h3>
+      <button class="dlg-x" type="button" data-close="dlgAuditoria" aria-label="Fechar">×</button>
+    </div>
+    <p class="aviso" style="margin-top:0">Somente os números com status <strong>Pago</strong> entram no sorteio.</p>
+    <div class="audit-tabs" id="auditTabs">
+      <button type="button" data-at="pagos" class="on">Pagos na urna</button>
+      <button type="button" data-at="pendentes">Pendentes (excluídos)</button>
+    </div>
+    <input id="auditBusca" type="search" placeholder="Filtrar por número ou nome…" aria-label="Filtrar lista da urna">
+    <div class="tab" style="max-height:48vh;overflow-y:auto">
+      <table>
+        <thead>
+          <tr><th>Nº</th><th>Nome</th><th>Telefone</th><th>Situação</th></tr>
+        </thead>
+        <tbody id="auditBody"></tbody>
+      </table>
+    </div>
+    <div class="acoes">
+      <button class="btn sec" type="button" data-close="dlgAuditoria">Fechar</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const brl = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const SESSION_ADM_KEY = 'rifa_nsf_adm_pass';
+const KEY_LOCAL_RIFA = 'rifa_nsf_v1';
+const KEY_HIST_OFICIAL = 'rifa_nsf_sorteios_oficial_v1';
+const KEY_HIST_ENSAIO = 'rifa_nsf_sorteios_ensaio_v1';
+
+let todosItens = [];
+let fonteAtual = ''; // 'planilha' | 'csv' | 'demo'
+let senhaSessao = '';
+let sorteando = false;
+let somLigado = true;
+let mostrarTelCompletoAtual = false;
+let ultimoSorteio = null;
+let abaAuditoria = 'pagos';
+let historico = [];
+
+if (CONFIG.TITULO_RIFA) $('subTitulo').textContent = CONFIG.TITULO_RIFA;
+if (CONFIG.PREMIO_PADRAO) $('inpPremio').value = '1º Prêmio — ' + CONFIG.PREMIO_PADRAO;
+
+let toastTimer;
+function avisar(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 2800);
+}
+
+/* ---- Diálogos ---- */
+document.querySelectorAll('[data-close]').forEach(b => {
+  b.addEventListener('click', () => $(b.dataset.close).close());
+});
+document.querySelectorAll('dialog.modal-dlg').forEach(dlg => {
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+});
+
+/* ---- Utilitários ---- */
+function digitos(s) { return String(s || '').replace(/\D/g, ''); }
+
+function mascararTelefone(tel) {
+  const s = String(tel || '').trim();
+  const d = digitos(s);
+  if (d.length < 8) return s || '—';
+  const ddd = d.length >= 10 ? d.slice(d.length - 11 >= 0 ? d.length - 11 : d.length - 10, d.length - (d.length >= 11 ? 9 : 8)) : '';
+  const ult4 = d.slice(-4);
+  const prim = d.length >= 11 ? d.slice(-9, -8) : '';
+  return (ddd ? '(' + ddd + ') ' : '') + (prim ? prim + '****-' : '****-') + ult4;
+}
+
+function randomIntSeguro(max) {
+  if (max <= 1) return 0;
+  if (window.crypto && crypto.getRandomValues) {
+    const arr = new Uint32Array(1);
+    const lim = Math.floor(0x100000000 / max) * max;
+    let r;
+    do { crypto.getRandomValues(arr); r = arr[0]; } while (r >= lim);
+    return r % max;
+  }
+  return Math.floor(Math.random() * max);
+}
+
+function gerarCodigoAuditoria() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let out = 'NSF-';
+  for (let i = 0; i < 6; i++) out += chars[randomIntSeguro(chars.length)];
+  return out;
+}
+
+function normalizar(s) {
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function chaveHistorico() {
+  return fonteAtual === 'demo' ? KEY_HIST_ENSAIO : KEY_HIST_OFICIAL;
+}
+
+function carregarHistorico() {
+  try {
+    historico = JSON.parse(localStorage.getItem(chaveHistorico())) || [];
+  } catch (e) {
+    historico = [];
+  }
+}
+
+function salvarHistorico() {
+  try {
+    localStorage.setItem(chaveHistorico(), JSON.stringify(historico));
+  } catch (e) {}
+}
+
+/* ---- Efeitos sonoros (Web Audio API) ---- */
+let audioCtx = null;
+function garantirAudio() {
+  if (!somLigado) return null;
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  return audioCtx;
+}
+
+function tocarTick(progresso) {
+  const ctx = garantirAudio();
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = 'triangle';
+  o.frequency.setValueAtTime(520 + progresso * 360, t);
+  g.gain.setValueAtTime(0.08, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+  o.connect(g);
+  g.connect(ctx.destination);
+  o.start(t);
+  o.stop(t + 0.06);
+}
+
+function tocarFanfarra() {
+  const ctx = garantirAudio();
+  if (!ctx) return;
+  const notas = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+  const base = ctx.currentTime + 0.02;
+  notas.forEach((freq, idx) => {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'triangle';
+    const ini = base + idx * 0.11;
+    o.frequency.setValueAtTime(freq, ini);
+    g.gain.setValueAtTime(0.001, ini);
+    g.gain.exponentialRampToValueAtTime(0.16, ini + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, ini + (idx === 3 ? 1.1 : 0.45));
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start(ini);
+    o.stop(ini + 1.15);
+  });
+}
+
+$('btnSom').addEventListener('click', () => {
+  somLigado = !somLigado;
+  $('btnSom').textContent = somLigado ? '🔊 Som' : '🔇 Mudo';
+  $('btnSom').setAttribute('aria-pressed', String(somLigado));
+});
+
+/* ---- Confetes ---- */
+function dispararConfete() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = $('confete');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const cores = ['#F0CC62', '#C9971C', '#4FC3E8', '#0F4C75', '#34C96F', '#FFFFFF'];
+  const pecas = Array.from({ length: 130 }, () => ({
+    x: canvas.width * (0.2 + Math.random() * 0.6),
+    y: canvas.height * 0.28 + (Math.random() - 0.5) * 60,
+    vx: (Math.random() - 0.5) * 14,
+    vy: -6 - Math.random() * 11,
+    g: 0.28 + Math.random() * 0.15,
+    w: 7 + Math.random() * 7,
+    h: 4 + Math.random() * 5,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.25,
+    cor: cores[Math.floor(Math.random() * cores.length)],
+    vida: 1
+  }));
+
+  function frame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let vivas = 0;
+    for (const p of pecas) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += p.g;
+      p.vx *= 0.99;
+      p.rot += p.vrot;
+      if (p.y > canvas.height * 0.85) p.vida -= 0.035;
+      if (p.vida > 0 && p.y < canvas.height + 30) {
+        vivas++;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.vida);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.cor;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+    }
+    if (vivas > 0) requestAnimationFrame(frame);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---- Modo Telão / Fullscreen ---- */
+function atualizarBotaoTelao() {
+  const ativo = document.body.classList.contains('modo-telao');
+  $('btnTelao').textContent = ativo ? '✕ Sair do Telão' : '⛶ Modo Telão';
+  $('btnTelao').setAttribute('aria-pressed', String(ativo));
+}
+$('btnTelao').addEventListener('click', async () => {
+  const entrando = !document.body.classList.contains('modo-telao');
+  document.body.classList.toggle('modo-telao', entrando);
+  atualizarBotaoTelao();
+  try {
+    if (entrando && document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen();
+    } else if (!entrando && document.fullscreenElement) {
+      await document.exitFullscreen();
+    }
+  } catch (e) {}
+});
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && document.body.classList.contains('modo-telao')) {
+    document.body.classList.remove('modo-telao');
+    atualizarBotaoTelao();
+  }
+});
+
+/* ---- Abas da fonte de dados ---- */
+$('tabsFonte').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-tab]');
+  if (!btn) return;
+  const tab = btn.dataset.tab;
+  $('tabsFonte').querySelectorAll('button').forEach(b => {
+    const on = b === btn;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', String(on));
+  });
+  $('tabPlanilha').hidden = tab !== 'planilha';
+  $('tabCsv').hidden = tab !== 'csv';
+  $('tabDemo').hidden = tab !== 'demo';
+});
+
+$('btnToggleFonte').addEventListener('click', () => {
+  const corpo = $('corpoFonte');
+  corpo.hidden = !corpo.hidden;
+  $('btnToggleFonte').textContent = corpo.hidden ? 'Trocar fonte / Sincronizar' : 'Recolher';
+});
+
+/* ---- Lógica da urna (SOMENTE PAGOS) ---- */
+function obterPagos() {
+  return todosItens.filter(it => !!it.pago);
+}
+
+function obterElegiveis() {
+  const pagos = obterPagos();
+  const semRepNum = $('chkSemRepetirNum').checked;
+  const semRepPessoa = $('chkSemRepetirPessoa').checked;
+  const numsSorteados = new Set(historico.map(h => Number(h.n)));
+  const telsSorteados = new Set(historico.map(h => digitos(h.phone)).filter(Boolean));
+  const nomesSorteados = new Set(historico.map(h => normalizar(h.name)).filter(Boolean));
+
+  return pagos.filter(it => {
+    if (semRepNum && numsSorteados.has(Number(it.n))) return false;
+    if (semRepPessoa) {
+      const d = digitos(it.phone);
+      if (d && telsSorteados.has(d)) return false;
+      if (!d && nomesSorteados.has(normalizar(it.name))) return false;
+    }
+    return true;
+  });
+}
+
+function atualizarPainel() {
+  const pagos = obterPagos();
+  const elegiveis = obterElegiveis();
+  const pendentes = todosItens.length - pagos.length;
+
+  $('mElegiveis').textContent = String(elegiveis.length);
+  $('mPagosTotal').textContent = 'de ' + pagos.length + (pagos.length === 1 ? ' pago no total' : ' pagos no total');
+  $('mPendentes').textContent = String(pendentes);
+  $('mArrecadado').textContent = brl(pagos.length * (CONFIG.PRECO || 10));
+  $('mReservados').textContent = todosItens.length + ' reservados ao todo';
+  $('mSorteados').textContent = String(historico.length);
+
+  $('btnAuditoria').disabled = todosItens.length === 0;
+  $('btnSortear').disabled = sorteando || elegiveis.length === 0;
+
+  if (!sorteando && !ultimoSorteio) {
+    if (todosItens.length === 0) {
+      $('globoSub').textContent = 'Carregue os números pagos acima para iniciar o sorteio.';
+    } else if (elegiveis.length === 0) {
+      $('globoSub').textContent = pagos.length === 0
+        ? 'Nenhum número está marcado como "Pago" ainda.'
+        : 'Todos os números pagos elegíveis já foram sorteados.';
+    } else {
+      $('globoSub').textContent = elegiveis.length + (elegiveis.length === 1 ? ' número pago pronto na urna!' : ' números pagos prontos na urna!');
+    }
+  }
+
+  $('btnSortear').textContent = historico.length > 0 ? '🎉 Sortear próximo prêmio' : '🎉 Sortear número pago';
+  renderizarHistorico();
+  if (ultimoSorteio) renderizarCardVencedor(ultimoSorteio);
+}
+
+function definirDados(lista, origem, rotuloBadge) {
+  todosItens = (lista || [])
+    .map(x => ({
+      n: Number(x.n),
+      name: String(x.name || '').trim(),
+      phone: String(x.phone || '').trim(),
+      pago: !!x.pago
+    }))
+    .filter(x => Number.isInteger(x.n) && x.n > 0)
+    .sort((a, b) => a.n - b.n);
+
+  fonteAtual = origem;
+  $('badgeFonte').textContent = rotuloBadge;
+  $('badgeFonte').className = 'tag ' + (origem === 'demo' ? 'ouro' : 'ok');
+  $('faixaEnsaio').hidden = origem !== 'demo';
+  $('btnToggleFonte').hidden = false;
+
+  carregarHistorico();
+  ultimoSorteio = historico.length ? historico[historico.length - 1] : null;
+  if (ultimoSorteio) {
+    $('globoNum').textContent = String(ultimoSorteio.n).padStart(2, '0');
+    $('globo').classList.add('venceu');
+  } else {
+    $('globoNum').textContent = '---';
+    $('globo').classList.remove('venceu');
+    $('vencedorCard').hidden = true;
+  }
+
+  atualizarPainel();
+}
+
+/* ---- Fonte 1: Planilha Google ao vivo ---- */
+async function conectarPlanilha(senha, silencioso) {
+  $('erroPlanilha').textContent = '';
+  if (!CONFIG.APPS_SCRIPT_URL) {
+    $('erroPlanilha').textContent = 'Nenhuma URL do Google Apps Script está configurada em config.js. Use CSV ou Ensaio.';
+    return false;
+  }
+  const btn = $('btnConectar');
+  btn.disabled = true;
+  btn.textContent = 'Conectando…';
+  try {
+    const url = CONFIG.APPS_SCRIPT_URL + '?d=' + encodeURIComponent(JSON.stringify({ action: 'admin', pass: senha }));
+    const res = await fetch(url);
+    const r = await res.json();
+    if (!r.ok) {
+      $('erroPlanilha').textContent = r.error === 'locked'
+        ? 'Acesso bloqueado por 15 minutos após 5 tentativas incorretas.'
+        : 'Senha incorreta.';
+      return false;
+    }
+    senhaSessao = senha;
+    try { sessionStorage.setItem(SESSION_ADM_KEY, senha); } catch (e) {}
+    $('btnRecarregar').hidden = false;
+    definirDados(r.items || [], 'planilha', 'Planilha ao vivo ✓');
+    $('corpoFonte').hidden = true;
+    $('btnToggleFonte').textContent = 'Trocar fonte / Sincronizar';
+    if (!silencioso) avisar('Planilha sincronizada! ' + obterPagos().length + ' números pagos carregados.');
+    return true;
+  } catch (err) {
+    $('erroPlanilha').textContent = 'Sem conexão com a planilha do Google. Você pode usar a aba "Importar CSV (Offline)".';
+    return false;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Carregar números pagos';
+  }
+}
+
+$('formPlanilha').addEventListener('submit', e => {
+  e.preventDefault();
+  const s = $('inpSenha').value.trim();
+  if (!s) { $('erroPlanilha').textContent = 'Digite a senha do ADM.'; return; }
+  conectarPlanilha(s, false);
+});
+
+$('btnRecarregar').addEventListener('click', async () => {
+  if (!senhaSessao) return;
+  $('btnRecarregar').disabled = true;
+  await conectarPlanilha(senhaSessao, false);
+  $('btnRecarregar').disabled = false;
+});
+
+/* ---- Fonte 2: Parser robusto de CSV (Offline) ---- */
+function parseCsvLinha(linha, sep) {
+  const cols = [];
+  let cur = '', emAspas = false;
+  for (let i = 0; i < linha.length; i++) {
+    const ch = linha[i];
+    if (emAspas) {
+      if (ch === '"' && linha[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') emAspas = false;
+      else cur += ch;
+    } else {
+      if (ch === '"') emAspas = true;
+      else if (ch === sep) { cols.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+  }
+  cols.push(cur.trim());
+  return cols;
+}
+
+function importarCsvTexto(texto, nomeArq) {
+  $('erroCsv').textContent = '';
+  const limpo = texto.replace(/^\ufeff/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  const linhas = limpo.split('\n').filter(l => l.trim().length > 0);
+  if (linhas.length < 2) {
+    $('erroCsv').textContent = 'O arquivo CSV parece vazio.';
+    return;
+  }
+  const sep = (linhas[0].split(';').length >= linhas[0].split(',').length) ? ';' : ',';
+  const cab = parseCsvLinha(linhas[0], sep).map(c => normalizar(c));
+
+  const iNum = cab.findIndex(c => c.includes('num') || c === 'n' || c === 'no');
+  const iNome = cab.findIndex(c => c.includes('nom'));
+  const iTel = cab.findIndex(c => c.includes('tel') || c.includes('whats') || c.includes('cel'));
+  const iSit = cab.findIndex(c => c.includes('sit') || c.includes('pag') || c.includes('status'));
+
+  if (iNum < 0 || iNome < 0) {
+    $('erroCsv').textContent = 'Não reconheci as colunas do CSV. Use o arquivo baixado pelo botão "Baixar CSV" do painel ADM.';
+    return;
+  }
+
+  const lista = [];
+  for (let i = 1; i < linhas.length; i++) {
+    const c = parseCsvLinha(linhas[i], sep);
+    const n = Number(c[iNum]);
+    if (!Number.isInteger(n) || n <= 0) continue;
+    const sit = iSit >= 0 ? normalizar(c[iSit]) : '';
+    const pago = sit === 'pago' || sit === 'sim' || sit === 'confirmado' || sit === 'true' || sit === 'ok';
+    lista.push({
+      n,
+      name: c[iNome] || 'Sem nome',
+      phone: iTel >= 0 ? c[iTel] : '',
+      pago
+    });
+  }
+
+  if (!lista.length) {
+    $('erroCsv').textContent = 'Nenhum participante válido encontrado no CSV.';
+    return;
+  }
+
+  definirDados(lista, 'csv', 'CSV Offline: ' + (nomeArq || 'carregado'));
+  $('corpoFonte').hidden = true;
+  $('btnToggleFonte').textContent = 'Trocar fonte / Sincronizar';
+  avisar('CSV importado! ' + obterPagos().length + ' números pagos prontos na urna.');
+}
+
+function lerArquivoCsv(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => importarCsvTexto(String(reader.result || ''), file.name);
+  reader.onerror = () => { $('erroCsv').textContent = 'Não foi possível ler o arquivo selecionado.'; };
+  reader.readAsText(file, 'utf-8');
+}
+
+$('btnEscolherCsv').addEventListener('click', () => $('inpCsv').click());
+$('inpCsv').addEventListener('change', e => lerArquivoCsv(e.target.files[0]));
+
+const dz = $('dropzone');
+['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('over'); }));
+dz.addEventListener('drop', e => lerArquivoCsv(e.dataTransfer.files[0]));
+
+/* ---- Fonte 3: Ensaio / Demo ---- */
+$('btnGerarEnsaio').addEventListener('click', () => {
+  const nomes = [
+    'Maria Aparecida Silva', 'José Carlos Oliveira', 'Ana Paula Ferreira', 'Antônio Marcos Souza',
+    'Francisca das Chagas Lima', 'João Batista Pereira', 'Lúcia Helena Costa', 'Pedro Henrique Santos',
+    'Terezinha de Jesus Alves', 'Rafael Eduardo Rocha', 'Sebastião Gomes Ribeiro', 'Cláudia Regina Martins',
+    'Francisco Assis Barbosa', 'Beatriz Vitória Carvalho', 'Lucas Gabriel Mendes', 'Helena Cristina Dias',
+    'Paulo Roberto Teixeira', 'Juliana Moreira Nunes', 'Mateus Felipe Araújo', 'Sônia Maria Cardoso',
+    'Daniel Augusto Pinto', 'Patrícia Fernanda Castro', 'Carlos Eduardo Correia', 'Marta Regina Ramos',
+    'Gabriel Vinícius Duarte', 'Fernanda Lopes Monteiro', 'Thiago Henrique Campos', 'Rosângela Freitas Moraes',
+    'André Luiz Cavalcanti', 'Camila Vitória Nogueira'
+  ];
+  const usados = new Set();
+  const lista = nomes.map((nome, idx) => {
+    let n;
+    do { n = 1 + randomIntSeguro(CONFIG.TOTAL || 400); } while (usados.has(n));
+    usados.add(n);
+    const tail = String(1000 + idx * 31).slice(-4);
+    return {
+      n,
+      name: nome,
+      phone: '(61) 99' + String(100 + idx * 7).slice(-3) + '-' + tail,
+      pago: idx < 24
+    };
+  });
+  definirDados(lista, 'demo', 'Modo Ensaio (Teste)');
+  $('corpoFonte').hidden = true;
+  $('btnToggleFonte').textContent = 'Trocar fonte / Sincronizar';
+  avisar('Modo ensaio pronto com 24 números pagos e 6 pendentes!');
+});
+
+$('btnUsarLocal').addEventListener('click', () => {
+  let o = {};
+  try { o = JSON.parse(localStorage.getItem(KEY_LOCAL_RIFA)) || {}; } catch (e) {}
+  const lista = Object.keys(o).map(k => ({ n: Number(k), ...o[k] }));
+  if (!lista.length) {
+    avisar('Não há reservas no modo demonstração local. Use "Gerar 30 participantes de teste".');
+    return;
+  }
+  definirDados(lista, 'demo', 'Modo Demo Local');
+  $('corpoFonte').hidden = true;
+  $('btnToggleFonte').textContent = 'Trocar fonte / Sincronizar';
+  avisar('Dados do modo demo local carregados!');
+});
+
+/* ---- Animação e Sorteio Real ---- */
+function executarSorteio() {
+  const elegiveis = obterElegiveis();
+  if (sorteando || !elegiveis.length) return;
+
+  sorteando = true;
+  mostrarTelCompletoAtual = false;
+  $('btnSortear').disabled = true;
+  $('vencedorCard').hidden = true;
+  $('globo').classList.remove('venceu');
+  $('globo').classList.add('girando');
+  $('globoSub').textContent = 'Sorteando entre ' + elegiveis.length + ' números pagos…';
+
+  // Escolha justa e criptograficamente aleatória
+  const vencedor = elegiveis[randomIntSeguro(elegiveis.length)];
+  const premio = $('inpPremio').value.trim() || (CONFIG.PREMIO_PADRAO || 'Prêmio da Rifa');
+  const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const duracao = reduzido ? 350 : Number($('selDuracao').value || 5000);
+  const inicio = performance.now();
+  let ultimoPasso = 0;
+
+  function passo(agora) {
+    const decorrido = agora - inicio;
+    const t = Math.min(1, decorrido / duracao);
+    // Intervalo entre trocas cresce com curva ease-in (desacelera no final)
+    const intervalo = 45 + Math.pow(t, 2.7) * 340;
+
+    if (t < 1) {
+      if (agora - ultimoPasso >= intervalo) {
+        ultimoPasso = agora;
+        const amostra = elegiveis[randomIntSeguro(elegiveis.length)];
+        $('globoNum').textContent = String(amostra.n).padStart(2, '0');
+        $('globoSub').textContent = amostra.name;
+        tocarTick(t);
+      }
+      requestAnimationFrame(passo);
+    } else {
+      finalizarSorteio(vencedor, premio, elegiveis.length);
+    }
+  }
+
+  requestAnimationFrame(passo);
+}
+
+function finalizarSorteio(vencedor, premio, totalUrna) {
+  sorteando = false;
+  $('globo').classList.remove('girando');
+  $('globo').classList.add('venceu');
+  $('globoNum').textContent = String(vencedor.n).padStart(2, '0');
+  $('globoSub').textContent = 'Parabéns! 🎉';
+
+  const registro = {
+    ordem: historico.length + 1,
+    premio,
+    n: vencedor.n,
+    name: vencedor.name,
+    phone: vencedor.phone,
+    totalUrna,
+    dataIso: new Date().toISOString(),
+    dataFmt: new Date().toLocaleString('pt-BR'),
+    codigo: gerarCodigoAuditoria(),
+    salvoPlanilha: false,
+    ensaio: fonteAtual === 'demo'
+  };
+
+  historico.push(registro);
+  salvarHistorico();
+  ultimoSorteio = registro;
+
+  // Pré-sugere o próximo número de prêmio se começar com "1º Prêmio", "2º Prêmio", etc.
+  const m = premio.match(/^(\d+)(º\s*Prêmio)(.*)$/i);
+  if (m) {
+    $('inpPremio').value = (Number(m[1]) + 1) + m[2] + m[3];
+  }
+
+  tocarFanfarra();
+  dispararConfete();
+  atualizarPainel();
+}
+
+function renderizarCardVencedor(reg) {
+  $('vencedorCard').hidden = false;
+  $('vSelo').textContent = '🏆 ' + reg.premio + ' · Nº ' + reg.n;
+  $('vNome').textContent = reg.name;
+
+  const ocultar = $('chkMascararTel').checked && !mostrarTelCompletoAtual;
+  $('vTel').textContent = 'Telefone: ' + (ocultar ? mascararTelefone(reg.phone) : (reg.phone || 'Não informado'));
+  $('btnToggleTel').textContent = ocultar ? '👁 Mostrar telefone completo' : '🙈 Ocultar telefone';
+  $('vMeta').textContent = reg.dataFmt + ' · Urna com ' + reg.totalUrna + ' números pagos · Cód. ' + reg.codigo;
+
+  const telDig = digitos(reg.phone);
+  const zapNum = telDig.length >= 10 ? (telDig.startsWith('55') ? telDig : '55' + telDig) : '';
+  const aZap = $('btnZapGanhador');
+  if (zapNum) {
+    aZap.hidden = false;
+    const msg = '🎉 Parabéns, ' + reg.name.split(' ')[0] + '! Seu número ' + reg.n + ' foi sorteado na ' + (CONFIG.TITULO_RIFA || 'Rifa Solidária') + ' (' + reg.premio + ')! Entraremos em contato para combinar a entrega do prêmio. Que Deus abençoe! 🙏';
+    aZap.href = 'https://wa.me/' + zapNum + '?text=' + encodeURIComponent(msg);
+  } else {
+    aZap.hidden = true;
+  }
+
+  const btnSalvar = $('btnSalvarPlanilha');
+  btnSalvar.hidden = !(fonteAtual === 'planilha' && senhaSessao);
+  btnSalvar.disabled = !!reg.salvoPlanilha;
+  btnSalvar.textContent = reg.salvoPlanilha ? '✓ Salvo na planilha' : '☁ Salvar na planilha';
+}
+
+$('btnSortear').addEventListener('click', executarSorteio);
+
+$('btnToggleTel').addEventListener('click', () => {
+  mostrarTelCompletoAtual = !mostrarTelCompletoAtual;
+  if (ultimoSorteio) renderizarCardVencedor(ultimoSorteio);
+});
+
+['chkSemRepetirNum', 'chkSemRepetirPessoa', 'chkMascararTel'].forEach(id => {
+  $(id).addEventListener('change', atualizarPainel);
+});
+
+/* ---- Copiar resultado / Salvar na planilha ---- */
+async function copiarTexto(txt, msgOk) {
+  try {
+    await navigator.clipboard.writeText(txt);
+    avisar(msgOk);
+  } catch (e) {
+    const t = document.createElement('textarea');
+    t.value = txt;
+    t.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand('copy');
+    t.remove();
+    avisar(msgOk);
+  }
+}
+
+$('btnCopiarRes').addEventListener('click', () => {
+  if (!ultimoSorteio) return;
+  const r = ultimoSorteio;
+  const txt =
+    '🎉 RESULTADO DO SORTEIO — ' + (CONFIG.TITULO_RIFA || 'Rifa Solidária') + '\n' +
+    '🏆 Prêmio: ' + r.premio + '\n' +
+    '🔢 Número sorteado: ' + r.n + '\n' +
+    '🙌 Ganhador(a): ' + r.name + '\n' +
+    '📞 Contato: ' + mascararTelefone(r.phone) + '\n' +
+    '✅ Urna com ' + r.totalUrna + ' números pagos\n' +
+    '🕒 ' + r.dataFmt + ' · Auditoria: ' + r.codigo;
+  copiarTexto(txt, 'Resultado copiado! Pronto para colar no WhatsApp.');
+});
+
+$('btnSalvarPlanilha').addEventListener('click', async () => {
+  if (!ultimoSorteio || !senhaSessao || fonteAtual !== 'planilha') return;
+  const btn = $('btnSalvarPlanilha');
+  btn.disabled = true;
+  btn.textContent = 'Salvando…';
+  try {
+    const payload = {
+      action: 'saveDraw',
+      pass: senhaSessao,
+      premio: ultimoSorteio.premio,
+      n: ultimoSorteio.n,
+      name: ultimoSorteio.name,
+      phone: ultimoSorteio.phone,
+      totalUrna: ultimoSorteio.totalUrna,
+      codigo: ultimoSorteio.codigo
+    };
+    const r = await (await fetch(CONFIG.APPS_SCRIPT_URL + '?d=' + encodeURIComponent(JSON.stringify(payload)))).json();
+    if (r.ok) {
+      ultimoSorteio.salvoPlanilha = true;
+      salvarHistorico();
+      renderizarCardVencedor(ultimoSorteio);
+      avisar('Resultado salvo na aba "Sorteios" da planilha!');
+    } else {
+      btn.disabled = false;
+      btn.textContent = '☁ Salvar na planilha';
+      avisar('Seu Apps Script online ainda é a versão anterior (v7). O resultado continua salvo aqui e pode ser baixado/impresso!');
+    }
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = '☁ Salvar na planilha';
+    avisar('Sem conexão para gravar na planilha. Use "Baixar CSV" ou "Imprimir / PDF".');
+  }
+});
+
+/* ---- Histórico & Ata ---- */
+function renderizarHistorico() {
+  const tb = $('histBody');
+  tb.textContent = '';
+  const vazio = historico.length === 0;
+  $('btnCopiarAta').disabled = vazio;
+  $('btnBaixarAta').disabled = vazio;
+  $('btnImprimir').disabled = vazio;
+  $('btnLimparHist').disabled = vazio;
+
+  if (vazio) {
+    const tr = tb.insertRow();
+    const td = tr.insertCell();
+    td.colSpan = 6;
+    td.style.textAlign = 'center';
+    td.style.color = 'var(--cinza)';
+    td.style.padding = '20px';
+    td.textContent = 'Nenhum sorteio realizado ainda.';
+    return;
+  }
+
+  const mascarar = $('chkMascararTel').checked;
+  historico.forEach((h, idx) => {
+    const tr = tb.insertRow();
+    tr.insertCell().textContent = String(idx + 1);
+    tr.insertCell().textContent = h.premio;
+    const tdN = tr.insertCell();
+    tdN.className = 'tabular';
+    tdN.style.fontWeight = '900';
+    tdN.style.color = 'var(--azul)';
+    tdN.textContent = String(h.n);
+    const tdNome = tr.insertCell();
+    tdNome.style.fontWeight = '700';
+    tdNome.textContent = h.name;
+    tr.insertCell().textContent = mascarar ? mascararTelefone(h.phone) : h.phone;
+    tr.insertCell().textContent = h.dataFmt + ' · ' + h.codigo;
+  });
+}
+
+$('btnCopiarAta').addEventListener('click', () => {
+  if (!historico.length) return;
+  const linhas = [
+    '🎉 ATA DO SORTEIO — ' + (CONFIG.TITULO_RIFA || 'Rifa Solidária'),
+    (CONFIG.PAROQUIA || '') + (CONFIG.LOCAL ? ' · ' + CONFIG.LOCAL : ''),
+    ''
+  ];
+  historico.forEach((h, i) => {
+    linhas.push((i + 1) + ') ' + h.premio + ' — Nº ' + h.n + ' — ' + h.name + ' (' + mascararTelefone(h.phone) + ') [' + h.dataFmt + ' | ' + h.codigo + ']');
+  });
+  copiarTexto(linhas.join('\n'), 'Ata completa copiada!');
+});
+
+$('btnBaixarAta').addEventListener('click', () => {
+  if (!historico.length) return;
+  const q = v => '"' + String(v || '').replace(/"/g, '""') + '"';
+  const csv = '\ufeffOrdem;Prêmio;Número;Ganhador;Telefone;Urna Pagos;Data/Hora;Auditoria\n' +
+    historico.map((h, i) => [i + 1, q(h.premio), h.n, q(h.name), q(h.phone), h.totalUrna, q(h.dataFmt), h.codigo].join(';')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'resultado-sorteio-rifa.csv';
+  a.click();
+  avisar('Arquivo CSV do sorteio baixado!');
+});
+
+$('btnImprimir').addEventListener('click', () => {
+  $('printTitulo').textContent = 'Ata Oficial do Sorteio — ' + (CONFIG.TITULO_RIFA || 'Rifa Solidária');
+  $('printSub').textContent = (CONFIG.PAROQUIA || '') + (CONFIG.LOCAL ? ' · ' + CONFIG.LOCAL : '');
+  $('printData').textContent = 'Emitido em ' + new Date().toLocaleString('pt-BR') + (fonteAtual === 'demo' ? ' (MODO ENSAIO)' : '');
+  window.print();
+});
+
+$('btnLimparHist').addEventListener('click', () => {
+  if (!confirm('Limpar o histórico de sorteios salvo neste navegador?')) return;
+  historico = [];
+  ultimoSorteio = null;
+  salvarHistorico();
+  $('globoNum').textContent = '---';
+  $('globo').classList.remove('venceu');
+  $('vencedorCard').hidden = true;
+  atualizarPainel();
+  avisar('Histórico limpo.');
+});
+
+/* ---- Modal de Auditoria ---- */
+function renderizarAuditoria() {
+  const termo = normalizar($('auditBusca').value.trim());
+  const base = abaAuditoria === 'pagos' ? obterPagos() : todosItens.filter(x => !x.pago);
+  const lista = base.filter(it => {
+    if (!termo) return true;
+    return normalizar(it.n + ' ' + it.name + ' ' + it.phone).includes(termo);
+  });
+
+  const tb = $('auditBody');
+  tb.textContent = '';
+  if (!lista.length) {
+    const tr = tb.insertRow();
+    const td = tr.insertCell();
+    td.colSpan = 4;
+    td.style.textAlign = 'center';
+    td.style.color = 'var(--cinza)';
+    td.style.padding = '18px';
+    td.textContent = 'Nenhum número nesta lista.';
+    return;
+  }
+
+  const mascarar = $('chkMascararTel').checked;
+  lista.forEach(it => {
+    const tr = tb.insertRow();
+    const tdN = tr.insertCell();
+    tdN.className = 'tabular';
+    tdN.style.fontWeight = '800';
+    tdN.textContent = String(it.n);
+    tr.insertCell().textContent = it.name;
+    tr.insertCell().textContent = mascarar ? mascararTelefone(it.phone) : it.phone;
+    const tag = document.createElement('span');
+    tag.className = 'tag ' + (it.pago ? 'ok' : 'pend');
+    tag.textContent = it.pago ? 'Pago (na urna)' : 'Pendente (fora)';
+    tr.insertCell().appendChild(tag);
+  });
+}
+
+$('btnAuditoria').addEventListener('click', () => {
+  $('auditBusca').value = '';
+  renderizarAuditoria();
+  $('dlgAuditoria').showModal();
+});
+$('auditBusca').addEventListener('input', renderizarAuditoria);
+$('auditTabs').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-at]');
+  if (!btn) return;
+  abaAuditoria = btn.dataset.at;
+  $('auditTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn));
+  renderizarAuditoria();
+});
+
+/* ---- Auto-conexão se veio do Painel ADM ---- */
+(() => {
+  try {
+    const savedPass = sessionStorage.getItem(SESSION_ADM_KEY);
+    if (savedPass && CONFIG.APPS_SCRIPT_URL) {
+      $('inpSenha').value = savedPass;
+      conectarPlanilha(savedPass, true);
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
