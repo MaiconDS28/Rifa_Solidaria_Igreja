@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sorteio Oficial — Rifa Solidária</title>
-<meta name="description" content="Tela de sorteio ao vivo com os números pagos da Rifa Solidária — Natal em Comunidade">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>">
+<meta name="description" content="Roleta 3D ao vivo com os números pagos da Rifa Solidária — Natal em Comunidade">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎡</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800;900&display=swap">
@@ -34,7 +34,7 @@ body {
   box-shadow: 0 8px 24px rgba(10, 45, 70, 0.22);
 }
 .topbar-in {
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -104,7 +104,7 @@ body {
 .faixa-ensaio[hidden] { display: none; }
 
 main {
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 20px 16px 0;
   display: grid;
@@ -117,10 +117,6 @@ main {
   border-radius: 22px;
   padding: 20px;
   box-shadow: var(--sombra-leve);
-}
-.card.ouro {
-  border-color: var(--ouro-claro);
-  box-shadow: var(--sombra);
 }
 
 .card-head {
@@ -160,7 +156,6 @@ main {
   color: #fff;
   border-color: var(--azul);
 }
-
 .fonte-panel[hidden] { display: none; }
 
 .form-inline {
@@ -169,9 +164,7 @@ main {
   align-items: flex-end;
   flex-wrap: wrap;
 }
-.form-inline > div {
-  flex: 1 1 220px;
-}
+.form-inline > div { flex: 1 1 220px; }
 .form-inline label { margin-top: 0; }
 
 .dropzone {
@@ -231,34 +224,34 @@ main {
   font-weight: 600;
 }
 
-/* Palco do sorteio */
+/* Palco da Roleta 3D */
 .palco {
   position: relative;
   text-align: center;
-  padding: 28px 20px 26px;
+  padding: 24px 18px 26px;
   border-radius: 26px;
   border: 3px solid var(--ouro);
-  background: radial-gradient(circle at 50% 0%, #FFFFFF 0%, #F2FBFE 52%, #DEF2FA 100%);
-  box-shadow: 0 18px 46px rgba(15, 76, 117, 0.18);
+  background: radial-gradient(circle at 50% 18%, #FFFFFF 0%, #EEF9FD 46%, #CFEBF7 100%);
+  box-shadow: 0 20px 52px rgba(15, 76, 117, 0.2);
   overflow: hidden;
 }
 .palco::before {
   content: "";
   position: absolute;
-  inset: -40%;
+  inset: -45%;
   opacity: 0.22;
-  background: repeating-conic-gradient(from 0deg at 50% 42%, var(--ouro-claro) 0 4deg, transparent 4deg 18deg);
+  background: repeating-conic-gradient(from 0deg at 50% 48%, var(--ouro-claro) 0 4deg, transparent 4deg 18deg);
   pointer-events: none;
 }
 .palco > * { position: relative; }
 
 .premio-atual-wrap {
-  max-width: 520px;
-  margin: 0 auto 18px;
+  max-width: 540px;
+  margin: 0 auto 14px;
 }
 .premio-atual-wrap label {
   margin: 0 0 5px;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--cinza);
@@ -270,67 +263,84 @@ main {
   font-weight: 700;
   color: var(--azul);
   border-color: var(--ouro-claro);
+  background: rgba(255, 255, 255, 0.94);
 }
 
-/* Globo / Medalhão */
-.globo {
-  width: clamp(184px, 34vw, 248px);
-  height: clamp(184px, 34vw, 248px);
-  margin: 10px auto 16px;
-  border-radius: 50%;
+/* Visor ao vivo acima da roleta */
+.visor-atual {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 7px 20px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, var(--azul-escuro), var(--azul));
+  color: #fff;
+  border: 2px solid var(--ouro-claro);
+  box-shadow: 0 8px 20px rgba(10, 45, 70, 0.22);
+  margin: 2px auto 6px;
+  max-width: 100%;
+}
+.visor-atual .v-chip-num {
+  background: linear-gradient(135deg, var(--ouro-claro), var(--ouro));
+  color: #2E1F00;
+  border-radius: 99px;
+  padding: 2px 13px;
+  font-weight: 900;
+  font-size: 1.18rem;
+  font-variant-numeric: tabular-nums;
+  min-width: 58px;
+}
+.visor-atual .v-chip-txt {
+  font-weight: 800;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: min(62vw, 420px);
+}
+.visor-atual.venceu {
+  background: linear-gradient(135deg, var(--verde-escuro), var(--verde));
+  border-color: #FFE47A;
+  box-shadow: 0 0 28px rgba(30, 158, 84, 0.42);
+}
+
+/* Container da Roleta 3D */
+.roleta-wrap {
+  position: relative;
+  width: min(560px, 100%);
+  margin: 0 auto;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FFF8DF 38%, #F3D16A 82%, #C9971C 100%);
-  border: 6px solid var(--azul);
-  box-shadow:
-    0 0 0 6px rgba(240, 204, 98, 0.65),
-    0 20px 44px rgba(15, 76, 117, 0.3),
-    inset 0 6px 14px rgba(255, 255, 255, 0.85);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
-.globo.girando {
-  animation: pulsar 0.45s ease-in-out infinite alternate;
+#roleta3d {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 560px;
+  cursor: pointer;
+  touch-action: manipulation;
+  filter: drop-shadow(0 18px 24px rgba(10, 45, 70, 0.16));
 }
-.globo.venceu {
-  transform: scale(1.06);
-  box-shadow:
-    0 0 0 8px rgba(30, 158, 84, 0.35),
-    0 0 45px rgba(201, 151, 28, 0.65),
-    0 22px 48px rgba(15, 76, 117, 0.35);
-}
-@keyframes pulsar {
-  from { transform: scale(0.98); }
-  to { transform: scale(1.04); }
-}
-
-.globo-num {
-  font-family: var(--sans);
-  font-weight: 900;
-  font-size: clamp(3.6rem, 11vw, 5.4rem);
-  color: var(--azul-escuro);
-  line-height: 1;
-  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.85);
-  font-variant-numeric: tabular-nums;
-}
-.globo-sub {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--azul);
-  min-height: 1.6em;
-  margin-bottom: 12px;
+.roleta-info {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--cinza);
+  margin: 4px 0 14px;
+  min-height: 1.3em;
 }
 
 /* Resultado revelado */
 .vencedor-card {
-  max-width: 640px;
-  margin: 14px auto 18px;
+  max-width: 660px;
+  margin: 12px auto 18px;
   background: #fff;
   border: 2px solid var(--verde);
   border-radius: 20px;
   padding: 18px 20px;
-  box-shadow: 0 12px 30px rgba(19, 107, 57, 0.14);
+  box-shadow: 0 14px 34px rgba(19, 107, 57, 0.16);
   text-align: center;
-  animation: sobe 0.3s ease;
 }
 .vencedor-card[hidden] { display: none; }
 .vencedor-card .v-selo {
@@ -338,20 +348,20 @@ main {
   background: var(--verde-claro);
   color: var(--verde-escuro);
   border-radius: 99px;
-  padding: 4px 14px;
-  font-weight: 800;
-  font-size: 0.84rem;
+  padding: 5px 15px;
+  font-weight: 900;
+  font-size: 0.88rem;
   margin-bottom: 6px;
 }
 .vencedor-card .v-nome {
   font-family: var(--serif);
-  font-size: clamp(1.85rem, 5vw, 2.55rem);
+  font-size: clamp(1.9rem, 5vw, 2.7rem);
   color: var(--azul);
   line-height: 1.1;
   margin: 4px 0;
 }
 .vencedor-card .v-tel {
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 700;
   color: var(--texto);
   margin-bottom: 6px;
@@ -369,14 +379,14 @@ main {
 }
 
 .sortear-cta {
-  font-size: 1.15rem;
-  padding: 15px 34px;
-  min-height: 56px;
+  font-size: 1.18rem;
+  padding: 15px 36px;
+  min-height: 58px;
 }
 
 /* Opções do sorteio */
 .opcoes-sorteio {
-  margin-top: 20px;
+  margin-top: 18px;
   padding-top: 16px;
   border-top: 1px dashed var(--ceu-claro);
   display: flex;
@@ -415,18 +425,17 @@ body.modo-telao .telao-hide {
   display: none !important;
 }
 body.modo-telao main {
-  max-width: 1180px;
-  padding-top: 14px;
+  max-width: 1240px;
+  padding-top: 12px;
 }
 body.modo-telao .palco {
-  padding: 36px 24px 34px;
+  padding: 22px 24px 28px;
 }
-body.modo-telao .globo {
-  width: clamp(230px, 32vw, 310px);
-  height: clamp(230px, 32vw, 310px);
+body.modo-telao .roleta-wrap {
+  width: min(680px, 92vw);
 }
-body.modo-telao .globo-num {
-  font-size: clamp(4.6rem, 12vw, 7rem);
+body.modo-telao #roleta3d {
+  max-width: 680px;
 }
 
 /* Modal auditoria */
@@ -505,7 +514,7 @@ body.modo-telao .globo-num {
       <!-- Aba Planilha -->
       <div class="fonte-panel" id="tabPlanilha">
         <p class="aviso" style="margin-top:0;margin-bottom:12px">
-          Conecta diretamente na planilha atual que está rodando online e filtra automaticamente <strong>apenas os números com pagamento confirmado</strong>.
+          Conecta diretamente na planilha atual que está rodando online e coloca na roleta <strong>apenas os números com pagamento confirmado</strong>.
         </p>
         <form class="form-inline" id="formPlanilha" novalidate>
           <div>
@@ -524,7 +533,7 @@ body.modo-telao .globo-num {
           <p>Arraste aqui o arquivo <code>rifa-participantes.csv</code> baixado do painel ADM</p>
           <input type="file" id="inpCsv" accept=".csv,text/csv" hidden>
           <button class="btn sec" id="btnEscolherCsv" type="button">Selecionar arquivo CSV</button>
-          <p class="aviso">Ideal como plano B caso falte internet no local do sorteio. Apenas linhas marcadas como <strong>Pago</strong> entram na urna.</p>
+          <p class="aviso">Ideal como plano B caso falte internet no local do sorteio. Apenas linhas marcadas como <strong>Pago</strong> entram na roleta.</p>
         </div>
         <p class="erro" id="erroCsv" role="alert"></p>
       </div>
@@ -532,7 +541,7 @@ body.modo-telao .globo-num {
       <!-- Aba Ensaio -->
       <div class="fonte-panel" id="tabDemo" hidden>
         <p class="aviso" style="margin-top:0;margin-bottom:12px">
-          Use esta opção para testar o projetor, o som e a animação antes da hora do sorteio oficial.
+          Use esta opção para testar a roleta 3D, o som e o projetor antes da hora do sorteio oficial.
         </p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn" id="btnGerarEnsaio" type="button">Gerar 30 participantes de teste (24 pagos)</button>
@@ -543,9 +552,9 @@ body.modo-telao .globo-num {
   </section>
 
   <!-- Resumo da urna -->
-  <section class="metricas tabular" id="secMetricas" aria-label="Resumo dos números na urna">
+  <section class="metricas tabular" id="secMetricas" aria-label="Resumo dos números na roleta">
     <div class="metrica destaque">
-      <small>Pagos na urna</small>
+      <small>Pagos na roleta</small>
       <strong id="mElegiveis">0</strong>
       <span id="mPagosTotal">de 0 pagos no total</span>
     </div>
@@ -566,7 +575,7 @@ body.modo-telao .globo-num {
     </div>
   </section>
 
-  <!-- Palco do Sorteio -->
+  <!-- Palco da Roleta 3D -->
   <section class="palco" aria-labelledby="titPalco">
     <h2 id="titPalco" class="print-only">Sorteio</h2>
     <div class="premio-atual-wrap">
@@ -574,10 +583,15 @@ body.modo-telao .globo-num {
       <input id="inpPremio" type="text" maxlength="100" value="1º Prêmio — Colcha Requinte Malha com Babado">
     </div>
 
-    <div class="globo" id="globo" aria-live="off">
-      <span class="globo-num" id="globoNum">---</span>
+    <div class="visor-atual" id="visorAtual" aria-live="polite">
+      <span class="v-chip-num" id="visorNum">--</span>
+      <span class="v-chip-txt" id="visorTxt">Carregue os números pagos acima para girar a roleta</span>
     </div>
-    <p class="globo-sub" id="globoSub" aria-live="polite">Carregue os números pagos acima para iniciar o sorteio.</p>
+
+    <div class="roleta-wrap">
+      <canvas id="roleta3d" width="560" height="470" role="img" aria-label="Roleta 3D com os números pagos da rifa"></canvas>
+    </div>
+    <p class="roleta-info" id="roletaInfo"></p>
 
     <div class="vencedor-card" id="vencedorCard" hidden aria-live="polite">
       <span class="v-selo" id="vSelo">🏆 NÚMERO SORTEADO</span>
@@ -593,16 +607,17 @@ body.modo-telao .globo-num {
     </div>
 
     <div>
-      <button class="btn sortear-cta" id="btnSortear" type="button" disabled>🎉 Sortear número pago</button>
+      <button class="btn sortear-cta" id="btnSortear" type="button" disabled>🎡 Girar Roleta e Sortear</button>
     </div>
 
     <div class="opcoes-sorteio">
       <label class="chk">
-        <span>Suspense:</span>
-        <select id="selDuracao" aria-label="Duração da animação do sorteio">
-          <option value="3000">Rápido (3s)</option>
-          <option value="5000" selected>Normal (5s)</option>
-          <option value="8000">Emocionante (8s)</option>
+        <span>Duração do giro:</span>
+        <select id="selDuracao" aria-label="Duração da animação da roleta">
+          <option value="5000">Rápido (5s)</option>
+          <option value="8000" selected>Normal (8s)</option>
+          <option value="12000">Suspense (12s)</option>
+          <option value="15000">Épico (15s)</option>
         </select>
       </label>
       <label class="chk">
@@ -665,9 +680,9 @@ body.modo-telao .globo-num {
       <h3 id="titAudit">Conferência da Urna</h3>
       <button class="dlg-x" type="button" data-close="dlgAuditoria" aria-label="Fechar">×</button>
     </div>
-    <p class="aviso" style="margin-top:0">Somente os números com status <strong>Pago</strong> entram no sorteio.</p>
+    <p class="aviso" style="margin-top:0">Somente os números com status <strong>Pago</strong> entram na roleta.</p>
     <div class="audit-tabs" id="auditTabs">
-      <button type="button" data-at="pagos" class="on">Pagos na urna</button>
+      <button type="button" data-at="pagos" class="on">Pagos na roleta</button>
       <button type="button" data-at="pendentes">Pendentes (excluídos)</button>
     </div>
     <input id="auditBusca" type="search" placeholder="Filtrar por número ou nome…" aria-label="Filtrar lista da urna">
@@ -751,6 +766,26 @@ function randomIntSeguro(max) {
   return Math.floor(Math.random() * max);
 }
 
+function randomFloatSeguro() {
+  if (window.crypto && crypto.getRandomValues) {
+    const arr = new Uint32Array(1);
+    crypto.getRandomValues(arr);
+    return arr[0] / 0x100000000;
+  }
+  return Math.random();
+}
+
+function embaralharSeguro(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = randomIntSeguro(i + 1);
+    const tmp = a[i];
+    a[i] = a[j];
+    a[j] = tmp;
+  }
+  return a;
+}
+
 function gerarCodigoAuditoria() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let out = 'NSF-';
@@ -780,7 +815,7 @@ function salvarHistorico() {
   } catch (e) {}
 }
 
-/* ---- Efeitos sonoros (Web Audio API) ---- */
+/* ---- Efeitos sonoros realistas de Roleta (Web Audio API) ---- */
 let audioCtx = null;
 function garantirAudio() {
   if (!somLigado) return null;
@@ -789,40 +824,63 @@ function garantirAudio() {
   return audioCtx;
 }
 
-function tocarTick(progresso) {
+function tocarPegClick(velocidadeNorm) {
   const ctx = garantirAudio();
   if (!ctx) return;
   const t = ctx.currentTime;
-  const o = ctx.createOscillator();
-  const g = ctx.createGain();
-  o.type = 'triangle';
-  o.frequency.setValueAtTime(520 + progresso * 360, t);
-  g.gain.setValueAtTime(0.08, t);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
-  o.connect(g);
-  g.connect(ctx.destination);
-  o.start(t);
-  o.stop(t + 0.06);
+
+  // Batida seca do pino no ponteiro (wood/plastic click)
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'triangle';
+  const freqBase = 680 + Math.min(1, velocidadeNorm) * 420;
+  osc.frequency.setValueAtTime(freqBase, t);
+  osc.frequency.exponentialRampToValueAtTime(190, t + 0.032);
+  gain.gain.setValueAtTime(0.14, t);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.038);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + 0.042);
+
+  // Harmônico metálico sutil
+  const o2 = ctx.createOscillator();
+  const g2 = ctx.createGain();
+  o2.type = 'sine';
+  o2.frequency.setValueAtTime(1450 + Math.min(1, velocidadeNorm) * 500, t);
+  g2.gain.setValueAtTime(0.045, t);
+  g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.024);
+  o2.connect(g2);
+  g2.connect(ctx.destination);
+  o2.start(t);
+  o2.stop(t + 0.028);
 }
 
 function tocarFanfarra() {
   const ctx = garantirAudio();
   if (!ctx) return;
-  const notas = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+  const seq = [
+    { f: 523.25, dt: 0.00, d: 0.24 }, // C5
+    { f: 659.25, dt: 0.11, d: 0.24 }, // E5
+    { f: 783.99, dt: 0.22, d: 0.28 }, // G5
+    { f: 1046.5, dt: 0.34, d: 1.15 }, // C6
+    { f: 783.99, dt: 0.34, d: 1.10 }, // G5 acorde
+    { f: 659.25, dt: 0.34, d: 1.10 }  // E5 acorde
+  ];
   const base = ctx.currentTime + 0.02;
-  notas.forEach((freq, idx) => {
+  seq.forEach(n => {
     const o = ctx.createOscillator();
     const g = ctx.createGain();
     o.type = 'triangle';
-    const ini = base + idx * 0.11;
-    o.frequency.setValueAtTime(freq, ini);
+    const ini = base + n.dt;
+    o.frequency.setValueAtTime(n.f, ini);
     g.gain.setValueAtTime(0.001, ini);
-    g.gain.exponentialRampToValueAtTime(0.16, ini + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, ini + (idx === 3 ? 1.1 : 0.45));
+    g.gain.exponentialRampToValueAtTime(0.14, ini + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.0001, ini + n.d);
     o.connect(g);
     g.connect(ctx.destination);
     o.start(ini);
-    o.stop(ini + 1.15);
+    o.stop(ini + n.d + 0.04);
   });
 }
 
@@ -834,22 +892,21 @@ $('btnSom').addEventListener('click', () => {
 
 /* ---- Confetes ---- */
 function dispararConfete() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const canvas = $('confete');
   const ctx = canvas.getContext('2d');
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-  const cores = ['#F0CC62', '#C9971C', '#4FC3E8', '#0F4C75', '#34C96F', '#FFFFFF'];
-  const pecas = Array.from({ length: 130 }, () => ({
-    x: canvas.width * (0.2 + Math.random() * 0.6),
-    y: canvas.height * 0.28 + (Math.random() - 0.5) * 60,
-    vx: (Math.random() - 0.5) * 14,
-    vy: -6 - Math.random() * 11,
-    g: 0.28 + Math.random() * 0.15,
-    w: 7 + Math.random() * 7,
+  const cores = ['#F0CC62', '#C9971C', '#4FC3E8', '#0F4C75', '#34C96F', '#FFFFFF', '#E85D75'];
+  const pecas = Array.from({ length: 160 }, () => ({
+    x: canvas.width * (0.18 + Math.random() * 0.64),
+    y: canvas.height * 0.30 + (Math.random() - 0.5) * 70,
+    vx: (Math.random() - 0.5) * 16,
+    vy: -7 - Math.random() * 12,
+    g: 0.27 + Math.random() * 0.14,
+    w: 7 + Math.random() * 8,
     h: 4 + Math.random() * 5,
     rot: Math.random() * Math.PI * 2,
-    vrot: (Math.random() - 0.5) * 0.25,
+    vrot: (Math.random() - 0.5) * 0.26,
     cor: cores[Math.floor(Math.random() * cores.length)],
     vida: 1
   }));
@@ -861,10 +918,10 @@ function dispararConfete() {
       p.x += p.vx;
       p.y += p.vy;
       p.vy += p.g;
-      p.vx *= 0.99;
+      p.vx *= 0.992;
       p.rot += p.vrot;
-      if (p.y > canvas.height * 0.85) p.vida -= 0.035;
-      if (p.vida > 0 && p.y < canvas.height + 30) {
+      if (p.y > canvas.height * 0.85) p.vida -= 0.032;
+      if (p.vida > 0 && p.y < canvas.height + 40) {
         vivas++;
         ctx.save();
         ctx.globalAlpha = Math.max(0, p.vida);
@@ -880,6 +937,498 @@ function dispararConfete() {
   }
   requestAnimationFrame(frame);
 }
+
+/* ==========================================================================
+   MOTOR DA ROLETA 3D (Perspectiva 3D + Aro Cilíndrico + Pinos + Catraca)
+   ========================================================================== */
+const MAX_FATIAS_VISIVEIS = 48;
+const FATIAS_AMOSTRA_GRANDE = 36;
+const TILT_Y = 0.72; // inclinação 3D realista (~44 graus)
+const PALETA_FATIAS = [
+  { bg1: '#155C8C', bg2: '#0B3757', txt: '#FFFFFF' }, // Azul Paróquia
+  { bg1: '#F2CA59', bg2: '#C79217', txt: '#102A42' }, // Dourado Real
+  { bg1: '#2989C4', bg2: '#155E8F', txt: '#FFFFFF' }, // Azul Céu
+  { bg1: '#FFFDF5', bg2: '#EDE3C8', txt: '#0F4C75' }  // Marfim / Pérola
+];
+
+// Curva física pré-calculada: arranque suave -> giro rápido -> longa desaceleração dramática
+const EASE_LUT = (() => {
+  const N = 1000;
+  const lut = new Float64Array(N + 1);
+  let soma = 0;
+  for (let i = 1; i <= N; i++) {
+    const t = i / N;
+    const arranque = Math.sin(Math.min(1, t / 0.085) * (Math.PI / 2));
+    const freio = Math.pow(1 - t, 3.25) + 0.002 * (1 - t);
+    soma += arranque * freio;
+    lut[i] = soma;
+  }
+  for (let i = 0; i <= N; i++) lut[i] /= soma;
+  return lut;
+})();
+
+function easeRoleta(t) {
+  if (t <= 0) return 0;
+  if (t >= 1) return 1;
+  const f = t * 1000;
+  const i = Math.floor(f);
+  const frac = f - i;
+  return EASE_LUT[i] + (EASE_LUT[Math.min(1000, i + 1)] - EASE_LUT[i]) * frac;
+}
+
+const roletaState = {
+  slices: Array.from({ length: 16 }, (_, i) => ({ n: (i + 1) * 5, name: 'Aguardando dados', preview: true })),
+  angle: 0,
+  winSliceIdx: -1,
+  clapperAngle: 0,
+  clapperVel: 0,
+  lastFrameTime: performance.now(),
+  pulsePhase: 0,
+  spin: null, // { startAngle, finalAngle, startTime, duration, vencedor, premio, totalUrna, lastPegIndex }
+  amostraParcial: false,
+  totalElegiveisRef: 0
+};
+
+function corDaFatia(idx, total) {
+  let c = idx % PALETA_FATIAS.length;
+  // Evita que a última fatia encoste na primeira com a mesma cor
+  if (idx === total - 1 && total > 1 && c === 0) c = 2;
+  return PALETA_FATIAS[c];
+}
+
+function montarFatiasRoleta(elegiveis, vencedorFixo) {
+  if (!elegiveis || !elegiveis.length) {
+    roletaState.slices = Array.from({ length: 16 }, (_, i) => ({
+      n: (i + 1) * 5,
+      name: 'Carregue os números pagos',
+      preview: true
+    }));
+    roletaState.amostraParcial = false;
+    roletaState.totalElegiveisRef = 0;
+    return -1;
+  }
+
+  roletaState.totalElegiveisRef = elegiveis.length;
+  let lista;
+  if (elegiveis.length <= MAX_FATIAS_VISIVEIS) {
+    lista = elegiveis.slice();
+    roletaState.amostraParcial = false;
+  } else {
+    // Mais de 48 números pagos: exibe 36 fatias nítidas contendo obrigatoriamente o vencedor + 35 outros pagos
+    roletaState.amostraParcial = true;
+    const outros = vencedorFixo
+      ? elegiveis.filter(x => x.n !== vencedorFixo.n)
+      : elegiveis.slice();
+    const amostra = embaralharSeguro(outros).slice(0, vencedorFixo ? FATIAS_AMOSTRA_GRANDE - 1 : FATIAS_AMOSTRA_GRANDE);
+    if (vencedorFixo) amostra.push(vencedorFixo);
+    lista = embaralharSeguro(amostra);
+  }
+
+  roletaState.slices = lista;
+  if (vencedorFixo) {
+    return lista.findIndex(x => x.n === vencedorFixo.n);
+  }
+  return -1;
+}
+
+function indiceNoPonteiro(angle, totalSlices) {
+  if (!totalSlices) return 0;
+  const step = (Math.PI * 2) / totalSlices;
+  const local = (((-Math.PI / 2) - angle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+  return Math.floor(local / step) % totalSlices;
+}
+
+function ajustarCanvasRoleta() {
+  const canvas = $('roleta3d');
+  const wrap = canvas.parentElement;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const wCss = Math.max(280, Math.min(wrap.clientWidth || 560, document.body.classList.contains('modo-telao') ? 680 : 560));
+  const hCss = Math.round(wCss * 0.84);
+  if (canvas.width !== Math.round(wCss * dpr) || canvas.height !== Math.round(hCss * dpr)) {
+    canvas.width = Math.round(wCss * dpr);
+    canvas.height = Math.round(hCss * dpr);
+    canvas.style.width = wCss + 'px';
+    canvas.style.height = hCss + 'px';
+  }
+  return { w: wCss, h: hCss, dpr };
+}
+
+function desenharRoleta3D(now) {
+  const canvas = $('roleta3d');
+  const ctx = canvas.getContext('2d');
+  const { w, h, dpr } = ajustarCanvasRoleta();
+
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+
+  const slices = roletaState.slices;
+  const N = Math.max(1, slices.length);
+  const step = (Math.PI * 2) / N;
+  const angle = roletaState.angle;
+
+  const cx = w / 2;
+  const R = Math.min(w * 0.435, (h * 0.80) / (2 * TILT_Y));
+  const R_OUTER = R * 1.075;
+  const DEPTH = R * 0.145;
+  const cy = h * 0.485;
+
+  // 1) Sombra suave projetada no palco
+  ctx.save();
+  const shadowGrad = ctx.createRadialGradient(cx, cy + DEPTH + R * 0.14, R * 0.15, cx, cy + DEPTH + R * 0.14, R_OUTER * 1.12);
+  shadowGrad.addColorStop(0, 'rgba(8, 36, 58, 0.36)');
+  shadowGrad.addColorStop(0.7, 'rgba(8, 36, 58, 0.16)');
+  shadowGrad.addColorStop(1, 'rgba(8, 36, 58, 0)');
+  ctx.translate(cx, cy + DEPTH + R * 0.08);
+  ctx.scale(1, TILT_Y * 0.94);
+  ctx.beginPath();
+  ctx.arc(0, 0, R_OUTER * 1.12, 0, Math.PI * 2);
+  ctx.fillStyle = shadowGrad;
+  ctx.fill();
+  ctx.restore();
+
+  // 2) Parede cilíndrica 3D (extrudada na parte frontal de 0 a PI)
+  ctx.save();
+  const rimGrad = ctx.createLinearGradient(cx - R_OUTER, cy, cx + R_OUTER, cy);
+  rimGrad.addColorStop(0.00, '#072236');
+  rimGrad.addColorStop(0.16, '#144B73');
+  rimGrad.addColorStop(0.35, '#C9971C');
+  rimGrad.addColorStop(0.48, '#FFF0A8');
+  rimGrad.addColorStop(0.62, '#B68314');
+  rimGrad.addColorStop(0.84, '#0D3B5E');
+  rimGrad.addColorStop(1.00, '#061B2C');
+
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, R_OUTER, R_OUTER * TILT_Y, 0, 0, Math.PI, false);
+  ctx.lineTo(cx - R_OUTER, cy + DEPTH);
+  ctx.ellipse(cx, cy + DEPTH, R_OUTER, R_OUTER * TILT_Y, 0, Math.PI, 0, true);
+  ctx.closePath();
+  ctx.fillStyle = rimGrad;
+  ctx.fill();
+
+  // Faixa dourada inferior do aro 3D
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + DEPTH * 0.72, R_OUTER, R_OUTER * TILT_Y, 0, 0.03, Math.PI - 0.03, false);
+  ctx.lineTo(cx - R_OUTER * Math.cos(0.03), cy + DEPTH);
+  ctx.ellipse(cx, cy + DEPTH, R_OUTER, R_OUTER * TILT_Y, 0, Math.PI - 0.03, 0.03, true);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(240, 204, 98, 0.45)';
+  ctx.fill();
+
+  // Estrias/ranhuras 3D giratórias na borda cilíndrica para acentuar a rotação 3D
+  const flutes = Math.max(24, N);
+  const fluteStep = (Math.PI * 2) / flutes;
+  for (let i = 0; i < flutes; i++) {
+    const a = ((angle + i * fluteStep) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    if (a > 0.04 && a < Math.PI - 0.04) {
+      const fx = cx + Math.cos(a) * R_OUTER;
+      const fy = cy + Math.sin(a) * R_OUTER * TILT_Y;
+      const vis = Math.sin(a);
+      ctx.beginPath();
+      ctx.moveTo(fx, fy + 2);
+      ctx.lineTo(fx, fy + DEPTH - 2);
+      ctx.strokeStyle = 'rgba(255, 245, 200, ' + (0.14 + vis * 0.34).toFixed(3) + ')';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+  }
+
+  // Contorno inferior do cilindro 3D
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + DEPTH, R_OUTER, R_OUTER * TILT_Y, 0, 0, Math.PI, false);
+  ctx.strokeStyle = '#6B4C08';
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+  ctx.restore();
+
+  // 3) Face superior da roleta (em perspectiva elíptica 3D)
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(1, TILT_Y);
+
+  // Moldura externa metálica dourada
+  const frameGrad = ctx.createLinearGradient(-R_OUTER, -R_OUTER, R_OUTER, R_OUTER);
+  frameGrad.addColorStop(0, '#FFF5C2');
+  frameGrad.addColorStop(0.28, '#E7B93E');
+  frameGrad.addColorStop(0.55, '#9F710F');
+  frameGrad.addColorStop(0.82, '#F4D26A');
+  frameGrad.addColorStop(1, '#7D5709');
+  ctx.beginPath();
+  ctx.arc(0, 0, R_OUTER, 0, Math.PI * 2);
+  ctx.fillStyle = frameGrad;
+  ctx.fill();
+
+  // Canal interno azul escuro entre a moldura e as fatias
+  ctx.beginPath();
+  ctx.arc(0, 0, R + 3.5, 0, Math.PI * 2);
+  ctx.fillStyle = '#092B45';
+  ctx.fill();
+
+  // Fatias com os números pagos
+  const fontSize = N <= 12 ? R * 0.135 : N <= 24 ? R * 0.105 : N <= 36 ? R * 0.082 : R * 0.068;
+
+  for (let i = 0; i < N; i++) {
+    const a0 = angle + i * step;
+    const a1 = a0 + step;
+    const mid = a0 + step / 2;
+    const pal = corDaFatia(i, N);
+    const ehVencedora = (!sorteando && i === roletaState.winSliceIdx);
+
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, R, a0, a1);
+    ctx.closePath();
+
+    const sg = ctx.createRadialGradient(0, 0, R * 0.16, 0, 0, R);
+    if (ehVencedora) {
+      const brilho = 0.5 + 0.5 * Math.sin(roletaState.pulsePhase * 5.5);
+      sg.addColorStop(0, '#FFFCE0');
+      sg.addColorStop(0.55, brilho > 0.5 ? '#FFE066' : '#F4C944');
+      sg.addColorStop(1, '#1E9E54');
+    } else {
+      sg.addColorStop(0, pal.bg1);
+      sg.addColorStop(1, pal.bg2);
+    }
+    ctx.fillStyle = sg;
+    ctx.fill();
+
+    ctx.strokeStyle = ehVencedora ? '#FFF7C2' : 'rgba(255, 240, 195, 0.55)';
+    ctx.lineWidth = ehVencedora ? 3.2 : 1.1;
+    ctx.stroke();
+
+    // Número impresso na fatia
+    ctx.save();
+    ctx.rotate(mid);
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.font = '900 ' + fontSize.toFixed(1) + 'px Nunito, system-ui, sans-serif';
+    ctx.fillStyle = ehVencedora ? '#072236' : pal.txt;
+    if (!ehVencedora && pal.txt === '#FFFFFF') {
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+      ctx.shadowBlur = 3;
+    }
+    const label = String(slices[i].n).padStart(2, '0');
+    ctx.fillText(label, R * 0.89, 0);
+    ctx.restore();
+  }
+
+  // Brilho especular 3D (reflexo de luz sobre o disco inclinado)
+  const gloss = ctx.createLinearGradient(-R * 0.7, -R * 0.9, R * 0.7, R * 0.8);
+  gloss.addColorStop(0, 'rgba(255, 255, 255, 0.28)');
+  gloss.addColorStop(0.38, 'rgba(255, 255, 255, 0.05)');
+  gloss.addColorStop(0.65, 'rgba(0, 20, 40, 0.04)');
+  gloss.addColorStop(1, 'rgba(0, 20, 40, 0.22)');
+  ctx.beginPath();
+  ctx.arc(0, 0, R, 0, Math.PI * 2);
+  ctx.fillStyle = gloss;
+  ctx.fill();
+
+  // Anel interno dourado ao redor do cubo central
+  ctx.beginPath();
+  ctx.arc(0, 0, R * 0.255, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(255, 232, 150, 0.85)';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.restore();
+
+  // 4) Pinos metálicos 3D ao redor da borda (desenhados redondos, sem achatamento!)
+  const R_PEGS = R + (R_OUTER - R) * 0.48;
+  const pegR = Math.max(2.6, Math.min(4.6, R * 0.02));
+  for (let i = 0; i < N; i++) {
+    const a = angle + i * step;
+    const px = cx + Math.cos(a) * R_PEGS;
+    const py = cy + Math.sin(a) * R_PEGS * TILT_Y;
+
+    // Sombra do pino
+    ctx.beginPath();
+    ctx.arc(px + 1, py + 2, pegR, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(8, 30, 50, 0.42)';
+    ctx.fill();
+
+    // Esfera dourada do pino
+    const pg = ctx.createRadialGradient(px - pegR * 0.35, py - pegR * 0.35, 0.4, px, py, pegR);
+    pg.addColorStop(0, '#FFFFFF');
+    pg.addColorStop(0.45, '#FFE078');
+    pg.addColorStop(1, '#8C6209');
+    ctx.beginPath();
+    ctx.arc(px, py, pegR, 0, Math.PI * 2);
+    ctx.fillStyle = pg;
+    ctx.fill();
+  }
+
+  // 5) Medalhão / Cubo Central 3D elevado
+  const hubR = R * 0.245;
+  const hubDepth = R * 0.055;
+  const hubY = cy - hubDepth;
+
+  // Base 3D do cubo central
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + 2, hubR * 1.05, hubR * TILT_Y * 1.05, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(6, 26, 42, 0.42)';
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.ellipse(cx, hubY, hubR, hubR * TILT_Y, 0, 0, Math.PI, false);
+  ctx.lineTo(cx - hubR, hubY + hubDepth);
+  ctx.ellipse(cx, hubY + hubDepth, hubR, hubR * TILT_Y, 0, Math.PI, 0, true);
+  ctx.closePath();
+  const hSide = ctx.createLinearGradient(cx - hubR, hubY, cx + hubR, hubY);
+  hSide.addColorStop(0, '#785206');
+  hSide.addColorStop(0.45, '#FCE285');
+  hSide.addColorStop(1, '#6E4A06');
+  ctx.fillStyle = hSide;
+  ctx.fill();
+
+  // Topo do cubo central
+  ctx.beginPath();
+  ctx.ellipse(cx, hubY, hubR, hubR * TILT_Y, 0, 0, Math.PI * 2);
+  const hTop = ctx.createRadialGradient(cx - hubR * 0.25, hubY - hubR * 0.25, 2, cx, hubY, hubR);
+  hTop.addColorStop(0, '#2379B0');
+  hTop.addColorStop(0.75, '#0D3E63');
+  hTop.addColorStop(1, '#072236');
+  ctx.fillStyle = hTop;
+  ctx.fill();
+  ctx.lineWidth = 3.5;
+  ctx.strokeStyle = '#F3CE63';
+  ctx.stroke();
+
+  // Texto central (número atual sob o ponteiro ou estrela)
+  const idxAtual = indiceNoPonteiro(angle, N);
+  const itemAtual = slices[idxAtual];
+  ctx.fillStyle = (!sorteando && roletaState.winSliceIdx >= 0) ? '#FFE47A' : '#FFFFFF';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const hubText = (itemAtual && !itemAtual.preview)
+    ? String(itemAtual.n).padStart(2, '0')
+    : '★';
+  ctx.font = '900 ' + Math.round(hubR * 0.72) + 'px Nunito, system-ui, sans-serif';
+  ctx.fillText(hubText, cx, hubY + 1);
+  ctx.restore();
+
+  // 6) Ponteiro / Catraca 3D no topo (12 horas) com física de mola!
+  const topY = cy - R_OUTER * TILT_Y;
+  ctx.save();
+  ctx.translate(cx, topY - 12);
+
+  // Suporte metálico fixo no topo
+  const brkGrad = ctx.createLinearGradient(-18, -12, 18, 12);
+  brkGrad.addColorStop(0, '#FFF1AF');
+  brkGrad.addColorStop(0.5, '#C9971C');
+  brkGrad.addColorStop(1, '#7A5407');
+  ctx.beginPath();
+  ctx.arc(0, 0, 14, 0, Math.PI * 2);
+  ctx.fillStyle = brkGrad;
+  ctx.fill();
+  ctx.strokeStyle = '#092B45';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // Corpo articulado do ponteiro
+  ctx.rotate(roletaState.clapperAngle);
+
+  // Sombra do ponteiro
+  ctx.beginPath();
+  ctx.moveTo(2, 48);
+  ctx.lineTo(-14, 6);
+  ctx.quadraticCurveTo(2, -5, 16, 6);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+  ctx.fill();
+
+  // Ponteiro vermelho-rubi com borda dourada
+  const ptrGrad = ctx.createLinearGradient(-13, 0, 13, 44);
+  ptrGrad.addColorStop(0, '#FF5E57');
+  ptrGrad.addColorStop(0.5, '#D62828');
+  ptrGrad.addColorStop(1, '#8C1515');
+  ctx.beginPath();
+  ctx.moveTo(0, 44);
+  ctx.lineTo(-13, 4);
+  ctx.quadraticCurveTo(0, -6, 13, 4);
+  ctx.closePath();
+  ctx.fillStyle = ptrGrad;
+  ctx.fill();
+  ctx.strokeStyle = '#FCE181';
+  ctx.lineWidth = 2.6;
+  ctx.stroke();
+
+  // Rebite central brilhante do ponteiro
+  ctx.beginPath();
+  ctx.arc(0, 2, 5.2, 0, Math.PI * 2);
+  ctx.fillStyle = '#FFF6C8';
+  ctx.fill();
+  ctx.strokeStyle = '#8C6209';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  ctx.restore();
+  ctx.restore();
+}
+
+function loopRoleta(now) {
+  const dt = Math.min(0.05, Math.max(0.001, (now - roletaState.lastFrameTime) / 1000));
+  roletaState.lastFrameTime = now;
+  roletaState.pulsePhase += dt;
+
+  const N = Math.max(1, roletaState.slices.length);
+  const step = (Math.PI * 2) / N;
+
+  if (roletaState.spin) {
+    const sp = roletaState.spin;
+    const elapsed = now - sp.startTime;
+    const t = Math.min(1, elapsed / sp.duration);
+    const prog = easeRoleta(t);
+    const prevAngle = roletaState.angle;
+    roletaState.angle = sp.startAngle + (sp.finalAngle - sp.startAngle) * prog;
+
+    // Velocidade angular atual para intensidade do som e impulso na catraca
+    const velAng = Math.abs(roletaState.angle - prevAngle) / dt;
+
+    // Detecta exatamente cada pino cruzando o ponteiro (12 horas)
+    const pegPos = Math.floor((roletaState.angle + Math.PI / 2) / step);
+    if (pegPos !== sp.lastPegIndex) {
+      sp.lastPegIndex = pegPos;
+      // Impulso físico na catraca
+      roletaState.clapperAngle = -Math.min(0.62, 0.24 + velAng * 0.028);
+      roletaState.clapperVel = -1.2;
+      tocarPegClick(velAng / 14);
+
+      const idx = indiceNoPonteiro(roletaState.angle, N);
+      const item = roletaState.slices[idx];
+      if (item) {
+        $('visorNum').textContent = String(item.n).padStart(2, '0');
+        $('visorTxt').textContent = item.name;
+      }
+    }
+
+    if (t >= 1) {
+      roletaState.angle = sp.finalAngle;
+      const done = roletaState.spin;
+      roletaState.spin = null;
+      finalizarSorteio(done.vencedor, done.premio, done.totalUrna, done.winIdx);
+    }
+  } else if (roletaState.winSliceIdx < 0) {
+    // Giro suave de espera antes do sorteio
+    roletaState.angle += dt * 0.14;
+  }
+
+  // Física de mola amortecida da catraca/ponteiro
+  const k = 190;
+  const damping = 15;
+  const acc = -k * roletaState.clapperAngle - damping * roletaState.clapperVel;
+  roletaState.clapperVel += acc * dt;
+  roletaState.clapperAngle += roletaState.clapperVel * dt;
+  if (Math.abs(roletaState.clapperAngle) < 0.001 && Math.abs(roletaState.clapperVel) < 0.001) {
+    roletaState.clapperAngle = 0;
+    roletaState.clapperVel = 0;
+  }
+
+  desenharRoleta3D(now);
+  requestAnimationFrame(loopRoleta);
+}
+
+requestAnimationFrame(loopRoleta);
 
 /* ---- Modo Telão / Fullscreen ---- */
 function atualizarBotaoTelao() {
@@ -951,7 +1500,7 @@ function obterElegiveis() {
   });
 }
 
-function atualizarPainel() {
+function atualizarPainel(reconstruirRoleta) {
   const pagos = obterPagos();
   const elegiveis = obterElegiveis();
   const pendentes = todosItens.length - pagos.length;
@@ -966,19 +1515,34 @@ function atualizarPainel() {
   $('btnAuditoria').disabled = todosItens.length === 0;
   $('btnSortear').disabled = sorteando || elegiveis.length === 0;
 
+  if (reconstruirRoleta && !sorteando) {
+    roletaState.winSliceIdx = -1;
+    montarFatiasRoleta(elegiveis, null);
+  }
+
+  if (roletaState.amostraParcial && roletaState.totalElegiveisRef > 0) {
+    $('roletaInfo').textContent = 'Roleta exibindo ' + roletaState.slices.length + ' de ' + roletaState.totalElegiveisRef + ' números pagos para leitura nítida · Todos os ' + roletaState.totalElegiveisRef + ' participam com a mesma chance.';
+  } else if (elegiveis.length > 0) {
+    $('roletaInfo').textContent = 'Todos os ' + elegiveis.length + (elegiveis.length === 1 ? ' número pago elegível está' : ' números pagos elegíveis estão') + ' na roleta 3D. Clique na roleta ou no botão abaixo para girar!';
+  } else {
+    $('roletaInfo').textContent = '';
+  }
+
   if (!sorteando && !ultimoSorteio) {
+    $('visorAtual').classList.remove('venceu');
+    $('visorNum').textContent = elegiveis.length ? String(elegiveis.length) : '--';
     if (todosItens.length === 0) {
-      $('globoSub').textContent = 'Carregue os números pagos acima para iniciar o sorteio.';
+      $('visorTxt').textContent = 'Carregue os números pagos acima para girar a roleta';
     } else if (elegiveis.length === 0) {
-      $('globoSub').textContent = pagos.length === 0
-        ? 'Nenhum número está marcado como "Pago" ainda.'
-        : 'Todos os números pagos elegíveis já foram sorteados.';
+      $('visorTxt').textContent = pagos.length === 0
+        ? 'Nenhum número está marcado como "Pago" ainda'
+        : 'Todos os números pagos elegíveis já foram sorteados';
     } else {
-      $('globoSub').textContent = elegiveis.length + (elegiveis.length === 1 ? ' número pago pronto na urna!' : ' números pagos prontos na urna!');
+      $('visorTxt').textContent = (elegiveis.length === 1 ? 'número pago pronto na roleta!' : 'números pagos prontos na roleta!');
     }
   }
 
-  $('btnSortear').textContent = historico.length > 0 ? '🎉 Sortear próximo prêmio' : '🎉 Sortear número pago';
+  $('btnSortear').textContent = historico.length > 0 ? '🎡 Girar para o próximo prêmio' : '🎡 Girar Roleta e Sortear';
   renderizarHistorico();
   if (ultimoSorteio) renderizarCardVencedor(ultimoSorteio);
 }
@@ -1003,15 +1567,14 @@ function definirDados(lista, origem, rotuloBadge) {
   carregarHistorico();
   ultimoSorteio = historico.length ? historico[historico.length - 1] : null;
   if (ultimoSorteio) {
-    $('globoNum').textContent = String(ultimoSorteio.n).padStart(2, '0');
-    $('globo').classList.add('venceu');
+    $('visorAtual').classList.add('venceu');
+    $('visorNum').textContent = String(ultimoSorteio.n).padStart(2, '0');
+    $('visorTxt').textContent = ultimoSorteio.name;
   } else {
-    $('globoNum').textContent = '---';
-    $('globo').classList.remove('venceu');
     $('vencedorCard').hidden = true;
   }
 
-  atualizarPainel();
+  atualizarPainel(true);
 }
 
 /* ---- Fonte 1: Planilha Google ao vivo ---- */
@@ -1129,7 +1692,7 @@ function importarCsvTexto(texto, nomeArq) {
   definirDados(lista, 'csv', 'CSV Offline: ' + (nomeArq || 'carregado'));
   $('corpoFonte').hidden = true;
   $('btnToggleFonte').textContent = 'Trocar fonte / Sincronizar';
-  avisar('CSV importado! ' + obterPagos().length + ' números pagos prontos na urna.');
+  avisar('CSV importado! ' + obterPagos().length + ' números pagos prontos na roleta.');
 }
 
 function lerArquivoCsv(file) {
@@ -1176,7 +1739,7 @@ $('btnGerarEnsaio').addEventListener('click', () => {
   definirDados(lista, 'demo', 'Modo Ensaio (Teste)');
   $('corpoFonte').hidden = true;
   $('btnToggleFonte').textContent = 'Trocar fonte / Sincronizar';
-  avisar('Modo ensaio pronto com 24 números pagos e 6 pendentes!');
+  avisar('Modo ensaio pronto com 24 números pagos na roleta!');
 });
 
 $('btnUsarLocal').addEventListener('click', () => {
@@ -1193,56 +1756,60 @@ $('btnUsarLocal').addEventListener('click', () => {
   avisar('Dados do modo demo local carregados!');
 });
 
-/* ---- Animação e Sorteio Real ---- */
+/* ---- Disparar Giro da Roleta 3D ---- */
 function executarSorteio() {
   const elegiveis = obterElegiveis();
   if (sorteando || !elegiveis.length) return;
 
+  garantirAudio();
   sorteando = true;
   mostrarTelCompletoAtual = false;
+  roletaState.winSliceIdx = -1;
   $('btnSortear').disabled = true;
   $('vencedorCard').hidden = true;
-  $('globo').classList.remove('venceu');
-  $('globo').classList.add('girando');
-  $('globoSub').textContent = 'Sorteando entre ' + elegiveis.length + ' números pagos…';
+  $('visorAtual').classList.remove('venceu');
 
-  // Escolha justa e criptograficamente aleatória
+  // 1) Escolha justa criptográfica entre TODOS os números pagos elegíveis
   const vencedor = elegiveis[randomIntSeguro(elegiveis.length)];
   const premio = $('inpPremio').value.trim() || (CONFIG.PREMIO_PADRAO || 'Prêmio da Rifa');
-  const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const duracao = reduzido ? 350 : Number($('selDuracao').value || 5000);
-  const inicio = performance.now();
-  let ultimoPasso = 0;
 
-  function passo(agora) {
-    const decorrido = agora - inicio;
-    const t = Math.min(1, decorrido / duracao);
-    // Intervalo entre trocas cresce com curva ease-in (desacelera no final)
-    const intervalo = 45 + Math.pow(t, 2.7) * 340;
+  // 2) Monta as fatias da roleta garantindo a presença do vencedor
+  const winIdx = montarFatiasRoleta(elegiveis, vencedor);
+  const N = roletaState.slices.length;
+  const step = (Math.PI * 2) / N;
 
-    if (t < 1) {
-      if (agora - ultimoPasso >= intervalo) {
-        ultimoPasso = agora;
-        const amostra = elegiveis[randomIntSeguro(elegiveis.length)];
-        $('globoNum').textContent = String(amostra.n).padStart(2, '0');
-        $('globoSub').textContent = amostra.name;
-        tocarTick(t);
-      }
-      requestAnimationFrame(passo);
-    } else {
-      finalizarSorteio(vencedor, premio, elegiveis.length);
-    }
-  }
+  // 3) Calcula o ângulo exato de parada para que o ponteiro (12h = -PI/2) caia dentro da fatia vencedora
+  const duracao = Number($('selDuracao').value || 8000);
+  const voltasExtras = duracao <= 5500 ? 6 : duracao <= 8500 ? 9 : duracao <= 12500 ? 12 : 15;
+  const jitter = (randomFloatSeguro() - 0.5) * step * 0.44; // variação natural dentro da fatia sem tocar o pino
+  const targetMod = (((-Math.PI / 2) - (winIdx + 0.5) * step - jitter) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+  const currentMod = ((roletaState.angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  const deltaForward = (targetMod - currentMod + Math.PI * 2) % (Math.PI * 2);
+  const finalAngle = roletaState.angle + voltasExtras * Math.PI * 2 + deltaForward;
 
-  requestAnimationFrame(passo);
+  roletaState.spin = {
+    startAngle: roletaState.angle,
+    finalAngle,
+    startTime: performance.now(),
+    duration: duracao,
+    vencedor,
+    premio,
+    totalUrna: elegiveis.length,
+    winIdx,
+    lastPegIndex: Math.floor((roletaState.angle + Math.PI / 2) / step)
+  };
+
+  $('visorTxt').textContent = 'Girando a roleta com ' + elegiveis.length + ' números pagos…';
 }
 
-function finalizarSorteio(vencedor, premio, totalUrna) {
+function finalizarSorteio(vencedor, premio, totalUrna, winIdx) {
   sorteando = false;
-  $('globo').classList.remove('girando');
-  $('globo').classList.add('venceu');
-  $('globoNum').textContent = String(vencedor.n).padStart(2, '0');
-  $('globoSub').textContent = 'Parabéns! 🎉';
+  roletaState.winSliceIdx = winIdx;
+  roletaState.pulsePhase = 0;
+
+  $('visorAtual').classList.add('venceu');
+  $('visorNum').textContent = String(vencedor.n).padStart(2, '0');
+  $('visorTxt').textContent = '🏆 ' + vencedor.name;
 
   const registro = {
     ordem: historico.length + 1,
@@ -1262,7 +1829,7 @@ function finalizarSorteio(vencedor, premio, totalUrna) {
   salvarHistorico();
   ultimoSorteio = registro;
 
-  // Pré-sugere o próximo número de prêmio se começar com "1º Prêmio", "2º Prêmio", etc.
+  // Sugere o próximo número de prêmio se começar com "1º Prêmio", "2º Prêmio", etc.
   const m = premio.match(/^(\d+)(º\s*Prêmio)(.*)$/i);
   if (m) {
     $('inpPremio').value = (Number(m[1]) + 1) + m[2] + m[3];
@@ -1270,7 +1837,8 @@ function finalizarSorteio(vencedor, premio, totalUrna) {
 
   tocarFanfarra();
   dispararConfete();
-  atualizarPainel();
+  // Mantém a fatia vencedora visível na roleta após parar (não reconstrói imediatamente)
+  atualizarPainel(false);
 }
 
 function renderizarCardVencedor(reg) {
@@ -1301,15 +1869,19 @@ function renderizarCardVencedor(reg) {
 }
 
 $('btnSortear').addEventListener('click', executarSorteio);
+$('roleta3d').addEventListener('click', () => {
+  if (!$('btnSortear').disabled) executarSorteio();
+});
 
 $('btnToggleTel').addEventListener('click', () => {
   mostrarTelCompletoAtual = !mostrarTelCompletoAtual;
   if (ultimoSorteio) renderizarCardVencedor(ultimoSorteio);
 });
 
-['chkSemRepetirNum', 'chkSemRepetirPessoa', 'chkMascararTel'].forEach(id => {
-  $(id).addEventListener('change', atualizarPainel);
+['chkSemRepetirNum', 'chkSemRepetirPessoa'].forEach(id => {
+  $(id).addEventListener('change', () => atualizarPainel(true));
 });
+$('chkMascararTel').addEventListener('change', () => atualizarPainel(false));
 
 /* ---- Copiar resultado / Salvar na planilha ---- */
 async function copiarTexto(txt, msgOk) {
@@ -1451,11 +2023,10 @@ $('btnLimparHist').addEventListener('click', () => {
   if (!confirm('Limpar o histórico de sorteios salvo neste navegador?')) return;
   historico = [];
   ultimoSorteio = null;
+  roletaState.winSliceIdx = -1;
   salvarHistorico();
-  $('globoNum').textContent = '---';
-  $('globo').classList.remove('venceu');
   $('vencedorCard').hidden = true;
-  atualizarPainel();
+  atualizarPainel(true);
   avisar('Histórico limpo.');
 });
 
@@ -1492,7 +2063,7 @@ function renderizarAuditoria() {
     tr.insertCell().textContent = mascarar ? mascararTelefone(it.phone) : it.phone;
     const tag = document.createElement('span');
     tag.className = 'tag ' + (it.pago ? 'ok' : 'pend');
-    tag.textContent = it.pago ? 'Pago (na urna)' : 'Pendente (fora)';
+    tag.textContent = it.pago ? 'Pago (na roleta)' : 'Pendente (fora)';
     tr.insertCell().appendChild(tag);
   });
 }
